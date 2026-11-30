@@ -3,7 +3,7 @@ name: Earnings Tracker
 on:
   schedule:
     # 4:30 PM IST (11:00 UTC), Monday to Friday, after the other trackers
-    - cron: "0 11 * * 1-5"
+    - cron: "13 11 * * 1-5"
   workflow_dispatch:
 
 permissions:
