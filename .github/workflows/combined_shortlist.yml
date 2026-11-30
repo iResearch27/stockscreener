@@ -1,9 +1,11 @@
 name: Combined Shortlist
 
 on:
-  schedule:
-    # Monday 10:00 AM IST (04:30 UTC): after the Saturday Quality run, the Monday Valuation run (8:00 AM IST) and the universe workflows (start 6:30 AM IST).
-    - cron: "30 4 * * 1"
+  # Runs by itself when Universe Trackers finishes (that chain starts Monday with Universe Screen), so the shortlist always
+  # uses this week's New Ideas results however late GitHub starts the scheduled run. Can also be started by hand.
+  workflow_run:
+    workflows: ["Universe Trackers"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -11,6 +13,7 @@ permissions:
 
 jobs:
   run:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
