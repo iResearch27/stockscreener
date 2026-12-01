@@ -44,11 +44,18 @@ import pandas as pd
 
 import momentum_tracker as m
 
+try:
+    import delivery as dv
+except Exception:       # delivery data is optional: the tracker runs without it
+    dv = None
+
 WATCHLIST = os.environ.get("STOCKS_FILE", "watchlist.txt")
 RES = "results"
 OUT_FILE = os.path.join(RES, "setups.csv")
 STATE_FILE = os.path.join(RES, "setup_state.csv")
 LOG_FILE = os.path.join(RES, "setup_log.csv")
+DELIVERY_FILE = os.path.join(RES, "delivery_history.csv")
+USE_DELIVERY = os.environ.get("DELIVERY", "1") != "0"
 
 # ---- rules (change here) ----
 MIN_RR = 2.0                 # ratio to target 2 needed for Buy zone, Pullback watch and Breakout watch
@@ -378,14 +385,16 @@ def row_for(t, df, tiers, sectors, watch):
 # ============================================================
 # Signal log: what happened after each Buy zone signal
 # ============================================================
-LOG_COLS = ["date", "ticker", "tier", "entry", "stop", "t1", "t2", "rr2", "status", "result", "days", "max_gain_pct", "max_dd_pct", "ret_horizon_pct"]
+LOG_COLS = ["date", "ticker", "tier", "entry", "stop", "t1", "t2", "rr2", "status", "result", "days", "max_gain_pct", "max_dd_pct", "ret_horizon_pct", "deliv"]
 
 
 def load_log():
     if not os.path.exists(LOG_FILE):
         return pd.DataFrame(columns=LOG_COLS)
-    d = pd.read_csv(LOG_FILE, dtype={c: str for c in ("date", "ticker", "tier", "status", "result")})
-    for c in ("tier", "status", "result"):
+    d = pd.read_csv(LOG_FILE, dtype={c: str for c in ("date", "ticker", "tier", "status", "result", "deliv")})
+    if "deliv" not in d.columns:
+        d["deliv"] = ""
+    for c in ("tier", "status", "result", "deliv"):
         d[c] = d[c].fillna("")
     for c in ("entry", "stop", "t1", "t2", "rr2", "days", "max_gain_pct", "max_dd_pct", "ret_horizon_pct"):
         d[c] = pd.to_numeric(d[c], errors="coerce")
@@ -439,7 +448,7 @@ def update_log(log, data, rows, prev_state):
         if len(recent) and (pd.Timestamp(today) - pd.to_datetime(recent["date"]).max()).days < LOG_COOLDOWN * 1.5:
             continue
         new.append(dict(date=today, ticker=r["ticker"], tier=r["tier"], entry=r["A_entry"], stop=r["A_stop"], t1=r["A_t1"], t2=r["A_t2"],
-                        rr2=r["A_rr2"], status="open", result="", days=0, max_gain_pct=0.0, max_dd_pct=0.0, ret_horizon_pct=np.nan))
+                        rr2=r["A_rr2"], status="open", result="", days=0, max_gain_pct=0.0, max_dd_pct=0.0, ret_horizon_pct=np.nan, deliv=r.get("deliv_label", "") if pd.notna(r.get("deliv_label", "")) else ""))
     if new:
         log = pd.concat([log, pd.DataFrame(new)], ignore_index=True)
     return log, [n["ticker"] for n in new]
@@ -456,8 +465,18 @@ def log_summary(log):
     t2 = int(res.get("t2", 0))
     stops = int(res.get("stop", 0) + res.get("t1_then_stop", 0))
     ret = pd.to_numeric(closed["ret_horizon_pct"], errors="coerce").mean()
-    return (f"{len(log)} signals logged: {n_open} open, {len(closed)} closed. Of the closed: {t2} reached target 2, {stops} stopped out, "
-            f"{len(closed) - t2 - stops} ran out of time. Average result on closed signals {ret:+.1f}% per trade.")
+    txt = (f"{len(log)} signals logged: {n_open} open, {len(closed)} closed. Of the closed: {t2} reached target 2, {stops} stopped out, "
+           f"{len(closed) - t2 - stops} ran out of time. Average result on closed signals {ret:+.1f}% per trade.")
+    # did delivery data at the time of the signal separate winners from losers?
+    parts = []
+    for lab in ("Accumulation", "Neutral", "Distribution"):
+        g = closed[closed["deliv"] == lab]
+        if len(g) >= 3:
+            gr = pd.to_numeric(g["ret_horizon_pct"], errors="coerce").mean()
+            parts.append(f"{lab}: {len(g)} closed, {int((g['result'] == 't2').sum())} reached target 2, average {gr:+.1f}%")
+    if parts:
+        txt += " By delivery reading at signal time: " + "; ".join(parts) + "."
+    return txt
 
 
 # ============================================================
@@ -467,8 +486,18 @@ def fmt(x, nd=0, pre="", suf=""):
     return "-" if pd.isna(x) else f"{pre}{x:,.{nd}f}{suf}"
 
 
+def deliv_text(r):
+    lab = r.get("deliv_label", "")
+    if not isinstance(lab, str) or not lab:
+        return "-"
+    if lab == "thin":
+        return "thin volume"
+    x = r.get("deliv_updown", np.nan)
+    return f"{lab} ({x:.1f}x)" if pd.notna(x) else lab
+
+
 def table(df, mode, state):
-    head = ["Ticker", "Tier", "Price", "Trend", "RSI", "Entry", "Stop", "Risk", "Target 1", "Target 2", "Ratio T1", "Ratio T2", "Win rate needed", "Note"]
+    head = ["Ticker", "Tier", "Price", "Trend", "RSI", "Entry", "Stop", "Risk", "Target 1", "Target 2", "Ratio T1", "Ratio T2", "Win rate needed", "Delivery", "Note"]
     th = "".join(f'<th style="text-align:left;padding:3px 8px;background:#eee;font-size:12px;">{x}</th>' for x in head)
     body = ""
     for _, r in df.head(LIST_ROWS).iterrows():
@@ -486,7 +515,7 @@ def table(df, mode, state):
         cells = [r["ticker"].replace(".NS", ""), r["tier"] or "(watchlist)", fmt(r["price"], 1), trend, fmt(r["rsi"]),
                  fmt(r[f"{mode}_entry"], 1), fmt(r[f"{mode}_stop"], 1), fmt(r[f"{mode}_risk_pct"], 1, suf="%"), fmt(r[f"{mode}_t1"], 1),
                  fmt(r[f"{mode}_t2"], 1), fmt(r[f"{mode}_rr1"], 2, suf=":1"), fmt(r[f"{mode}_rr2"], 1, suf=":1"),
-                 fmt(r[f"{mode}_be_win"], 0, suf="%"), note or "-"]
+                 fmt(r[f"{mode}_be_win"], 0, suf="%"), deliv_text(r), note or "-"]
         body += "<tr>" + "".join(f'<td style="padding:3px 8px;font-size:12px;border-bottom:1px solid #eee;">{c}</td>' for c in cells) + "</tr>"
         mode = mode_all
     extra = f"<p style='font-size:12px;'>{len(df) - LIST_ROWS} more in the CSV.</p>" if len(df) > LIST_ROWS else ""
@@ -501,6 +530,8 @@ def email_html(res, new_buy, summary, warns, n_scanned):
           "not a buy list.</p>")
     for w in warns:
         h += f'<p style="color:#a00;">{w}</p>'
+    if DELIV_NOTE:
+        h += f'<p style="font-size:12px;">{DELIV_NOTE}</p>'
     if new_buy:
         h += "<p><b>New in the buy zone today:</b> " + ", ".join(t.replace(".NS", "") for t in new_buy) + "</p>"
     key = lambda d: d.assign(_t=d["tier"].map(TIERS_ORDER).fillna(4)).sort_values(["_t"], kind="stable")
@@ -518,13 +549,44 @@ support minus half an ATR (ATR is the average daily range); the targets are the 
 Ratio = (target - entry) / (entry - stop). Win rate needed = 1 / (1 + ratio) for target 2: the share of trades that must reach target 2 for you to break even
 (ignoring costs and trades that end in between). Buy zone requires a ratio of at least {MIN_RR}:1 to target 2 with a stop within {MAX_RISK_PCT:.0f}%,
 price above the 50-day (rising) and 200-day averages, MACD above its signal, RSI between {RSI_MIN} and {RSI_MAX}, and not extended
-({EXTENDED_ATR:.0f} ATRs or more above the 50-day). Levels say where the price turned before, not where it will turn next: check the news and the results calendar.</p></body></html>"""
+({EXTENDED_ATR:.0f} ATRs or more above the 50-day). Levels say where the price turned before, not where it will turn next: check the news and the results calendar.</p>
+<p style="font-size:12px;">Delivery column: over the last 20 sessions, the average shares delivered (not squared off the same day) on up days divided by the average on down days.
+Accumulation = 1.3x or more (buyers taking delivery on rises), Distribution = 0.77x or less, Neutral in between; "thin volume" = too little trading to read. It is shown for information only
+and does not change any state; the signal log records the reading at signal time so we can later check whether it helped. It cannot tell who is buying and who is selling.</p></body></html>"""
     return h
 
 
 # ============================================================
 # Main
 # ============================================================
+DELIV_NOTE = ""     # one line about the delivery data, shown in the email
+
+
+def add_delivery(rows, warns):
+    """Add the delivery readings to every row. Optional and never fatal: if NSE's file cannot be fetched the tracker runs without it."""
+    global DELIV_NOTE
+    if dv is None or not USE_DELIVERY:
+        return
+    try:
+        hist, info = dv.update_history([r["ticker"] for r in rows], DELIVERY_FILE, today=datetime.now(timezone(timedelta(hours=5, minutes=30))).date(), log=print)
+        if hist is None or hist.empty:
+            warns.append("Delivery data unavailable today (NSE file could not be downloaded); delivery columns are blank.")
+            return
+        groups = {k: g for k, g in hist.groupby("symbol")}
+        empty = pd.DataFrame(columns=dv.HIST_COLS)
+        for r in rows:
+            r.update(dv.metrics_for(groups.get(r["ticker"].replace(".NS", ""), empty)))
+        latest = hist["date"].max()
+        price_dates = {r["_date"] for r in rows if "_date" in r}
+        stale = price_dates and latest < max(price_dates)
+        DELIV_NOTE = f"Delivery data as of {latest}" + (" (one session behind the prices: the NSE file for the latest day was not out yet)" if stale else "") + "."
+        if info.get("failed"):
+            warns.append(f"{info['failed']} delivery file downloads failed; the history may have gaps.")
+    except Exception as ex:
+        print("Delivery step failed, continuing without it:", ex)
+        warns.append("Delivery data step failed today; delivery columns are blank.")
+
+
 def main():
     os.makedirs(RES, exist_ok=True)
     names, tiers, sectors, watch = load_universe()
@@ -551,6 +613,7 @@ def main():
     if not rows:
         print("No stock could be analysed.")
         return
+    add_delivery(rows, warns)
     res = pd.DataFrame(rows)
     missing = len(names) - len(res)
     if missing:

@@ -77,3 +77,100 @@ def recent_weekdays(n, end=None):
             out.append(d)
         d -= timedelta(days=1)
     return out
+
+
+# ============================================================
+# History and metrics
+# ============================================================
+import os
+
+import numpy as np
+
+HIST_COLS = ["date", "symbol", "series", "close", "traded_qty", "deliv_qty", "deliv_pct"]
+KEEP_SESSIONS = 45          # sessions kept in the history file
+LOOKBACK_WEEKDAYS = 32      # weekdays checked for missing days on each run (first run backfills about 30 sessions)
+WINDOW = 20                 # sessions behind the accumulation/distribution reading
+MIN_SESSIONS = 10           # fewer than this: no reading
+MIN_SIDE_DAYS = 3           # needs at least this many up days and down days in the window
+ACC_RATIO = 1.3             # delivered quantity on up days / on down days at or above this: accumulation
+DIST_RATIO = 1 / 1.3        # at or below this: distribution
+MIN_TRADED_VALUE = 25e5     # median daily traded value (rupees) below this: too thin to read
+
+
+def load_history(path):
+    if not os.path.exists(path):
+        return pd.DataFrame(columns=HIST_COLS)
+    h = pd.read_csv(path, dtype={"date": str, "symbol": str, "series": str})
+    return h.reindex(columns=HIST_COLS)
+
+
+def update_history(symbols, path, today=None, keep=KEEP_SESSIONS, lookback=LOOKBACK_WEEKDAYS, log=print):
+    """Download the delivery files for days missing from the history, keep only `symbols`, trim, save. Returns (history, info).
+    Never raises: on any failure returns whatever history exists."""
+    info = dict(new_days=0, failed=0, latest="", note="")
+    try:
+        want = {str(s).replace(".NS", "").strip() for s in symbols}
+        hist = load_history(path)
+        have = set(hist["date"].unique())
+        sess = requests.Session()
+        frames = []
+        for d in recent_weekdays(lookback, today):
+            ds = d.strftime("%Y-%m-%d")
+            if ds in have:
+                continue
+            df, note = fetch_day(d, sess)
+            if df is None:
+                if not note.startswith("404"):
+                    info["failed"] += 1
+                    log(f"  delivery {ds}: {note}")
+                continue
+            df = df[df["symbol"].isin(want)].copy()
+            df.insert(0, "date", ds)
+            # EQ wins over BE when both exist for a symbol
+            df = df.sort_values("series").drop_duplicates(["date", "symbol"], keep="first")
+            frames.append(df)
+            info["new_days"] += 1
+        if frames:
+            hist = pd.concat([hist] + frames, ignore_index=True)
+        if len(hist):
+            keep_dates = sorted(hist["date"].unique())[-keep:]
+            hist = hist[hist["date"].isin(keep_dates)].sort_values(["date", "symbol"]).reset_index(drop=True)
+            info["latest"] = hist["date"].max()
+            if frames:
+                hist.to_csv(path, index=False)
+        log(f"Delivery history: {info['new_days']} new days, {len(hist['date'].unique()) if len(hist) else 0} sessions kept, latest {info['latest'] or 'none'}")
+        return hist, info
+    except Exception as ex:
+        info["note"] = f"{type(ex).__name__}: {ex}"
+        log(f"Delivery history failed: {info['note']}")
+        try:
+            return load_history(path), info
+        except Exception:
+            return pd.DataFrame(columns=HIST_COLS), info
+
+
+def metrics_for(h, window=WINDOW):
+    """h: history rows of ONE symbol, any order. Returns dict of delivery readings (NaN / '' when there is too little data)."""
+    out = dict(deliv_asof="", deliv_pct=np.nan, deliv_qty_x=np.nan, deliv_updown=np.nan, deliv_label="")
+    h = h.sort_values("date").drop_duplicates("date").tail(window + 1)
+    if len(h) < MIN_SESSIONS:
+        return out
+    h = h.copy()
+    h["chg"] = h["close"].diff()
+    last = h.iloc[-1]
+    out["deliv_asof"] = str(last["date"])
+    out["deliv_pct"] = last["deliv_pct"]
+    base = h["deliv_qty"].iloc[:-1].dropna()
+    if len(base) >= MIN_SESSIONS - 1 and base.mean() > 0 and pd.notna(last["deliv_qty"]):
+        out["deliv_qty_x"] = float(last["deliv_qty"] / base.mean())
+    traded_value = (h["close"] * h["traded_qty"]).median()
+    if not traded_value >= MIN_TRADED_VALUE:
+        out["deliv_label"] = "thin"
+        return out
+    d = h.dropna(subset=["deliv_qty", "chg"])
+    up, dn = d[d["chg"] > 0], d[d["chg"] < 0]
+    if len(up) >= MIN_SIDE_DAYS and len(dn) >= MIN_SIDE_DAYS and dn["deliv_qty"].mean() > 0:
+        r = float(up["deliv_qty"].mean() / dn["deliv_qty"].mean())
+        out["deliv_updown"] = r
+        out["deliv_label"] = "Accumulation" if r >= ACC_RATIO else ("Distribution" if r <= DIST_RATIO else "Neutral")
+    return out
