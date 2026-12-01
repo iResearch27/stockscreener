@@ -2,8 +2,9 @@ name: Valuation Tracker
 
 on:
   schedule:
-    # Monday about 7:13 AM IST (01:43 UTC). Valuation inputs only change when you refresh screener_export.xlsx.
-    - cron: "43 1 * * 1"
+    # Monday to Friday about 7:13 AM IST (01:43 UTC), so one dropped or late GitHub run cannot lose the week; the email goes out once a week
+    # (EMAIL_ONCE_PER_WEEK). Valuation inputs only change when you refresh screener_export.xlsx.
+    - cron: "43 1 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -28,6 +29,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           ALERT_RECIPIENT: ${{ secrets.ALERT_RECIPIENT }}
+          EMAIL_ONCE_PER_WEEK: "1"
         run: python valuation_tracker.py
 
       - name: Save results to the repo

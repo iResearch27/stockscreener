@@ -2,8 +2,9 @@ name: Universe Screen
 
 on:
   schedule:
-    # Monday about 6:47 AM IST (01:17 UTC; off the hour because GitHub delays runs at :00). Refresh screener_export.xlsx before this if you want fresh fundamentals.
-    - cron: "17 1 * * 1"
+    # Monday to Friday about 6:47 AM IST (01:17 UTC; off the hour because GitHub delays runs at :00). It runs every weekday so one dropped
+    # or late GitHub run cannot lose the week; the emails go out once a week (EMAIL_ONCE_PER_WEEK). Refresh screener_export.xlsx before this if you want fresh fundamentals.
+    - cron: "17 1 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -28,6 +29,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           ALERT_RECIPIENT: ${{ secrets.ALERT_RECIPIENT }}
+          EMAIL_ONCE_PER_WEEK: "1"
         run: python universe_screen.py
 
       - name: Save results to the repo
