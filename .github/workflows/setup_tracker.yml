@@ -2,9 +2,9 @@ name: Setup Tracker
 
 on:
   schedule:
-    # Monday to Friday about 5:17 PM IST (11:47 UTC), after the NSE close; off the hour because GitHub delays runs at :00.
+    # Monday to Friday about 9:17 PM IST (15:47 UTC): NSE publishes the delivery file in the evening. Off the hour because GitHub delays runs at :00.
     # Emails only when a stock newly enters the buy zone, plus a weekly digest (EMAIL_ONCE_PER_WEEK).
-    - cron: "47 11 * * 1-5"
+    - cron: "47 15 * * 1-5"
   workflow_dispatch:
 
 permissions:
