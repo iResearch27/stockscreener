@@ -1,0 +1,47 @@
+name: Setup Tracker
+
+on:
+  schedule:
+    # Monday to Friday about 5:17 PM IST (11:47 UTC), after the NSE close; off the hour because GitHub delays runs at :00.
+    # Emails only when a stock newly enters the buy zone, plus a weekly digest (EMAIL_ONCE_PER_WEEK).
+    - cron: "47 11 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run setup tracker
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_RECIPIENT: ${{ secrets.ALERT_RECIPIENT }}
+          EMAIL_ONCE_PER_WEEK: "1"
+        run: python setup_tracker.py
+
+      - name: Save results to the repo
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add results/ || true
+          git diff --cached --quiet || git commit -m "Update setups [skip ci]"
+          for i in 1 2 3 4; do
+            git pull --rebase origin ${{ github.ref_name }} && git push && break
+            sleep $((i * 5))
+          done
