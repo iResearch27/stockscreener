@@ -17,7 +17,9 @@ Output states (one per stock):
   Pullback watch   trend intact, but buying now does not pay enough (or the stock is overbought/extended); a pullback entry (B)
                    would, and the price is not too far above it
   Breakout watch   price is close under a resistance; buying the breakout (C) would pay enough
-  No setup         everything else (including downtrends)
+  Near setup       misses one rule narrowly: ratio to target 1 between NEAR_MIN_RR1 and MIN_RR1, or price up to 5% under the
+                   200-day average (above the 50-day). A watch list, not a signal.
+  No setup         everything else (including downtrends); the "reason" column in setups.csv says which rule failed first
 
 How the numbers are built (all adjustable below):
   Stop     the nearest swing-low support below the entry, minus STOP_ATR_BUFFER x ATR; never closer than 1 x ATR.
@@ -51,6 +53,8 @@ LOG_FILE = os.path.join(RES, "setup_log.csv")
 # ---- rules (change here) ----
 MIN_RR = 2.0                 # ratio to target 2 needed for Buy zone, Pullback watch and Breakout watch
 MIN_RR1 = 1.0                # ...and the ratio to target 1 must at least repay the risk (a far-off target 2 cannot carry a weak first target)
+NEAR_MIN_RR1 = 0.9           # Near setup: the ratio to target 1 may fall this short of MIN_RR1
+NEAR200_PCT = 0.05           # Pullback watch / Near setup: price may be up to 5% under the 200-day average
 MAX_RISK_PCT = 8.0           # natural stop further than this below the entry: structure too loose
 STOP_ATR_BUFFER = 0.5        # stop sits this many ATRs below the support
 MIN_STOP_ATR = 1.0           # a stop is never closer than this many ATRs
@@ -233,6 +237,45 @@ def breakout_level(a):
     return (cands[0] if cands else None)
 
 
+def _fail(p, label, lo_rr1):
+    """Why a plan does not pass, in a few words."""
+    if not p:
+        return f"{label}: no usable level"
+    bits = []
+    if p["risk_pct"] > MAX_RISK_PCT:
+        bits.append(f"stop {p['risk_pct']:.1f}% away (max {MAX_RISK_PCT:.0f}%)")
+    if p["rr2"] < MIN_RR:
+        bits.append(f"ratio to T2 {p['rr2']:.1f} (min {MIN_RR:.1f})")
+    if p["rr1"] < lo_rr1:
+        bits.append(f"ratio to T1 {p['rr1']:.2f} (min {lo_rr1:.1f})")
+    return f"{label}: " + ", ".join(bits) if bits else ""
+
+
+def _reason(a, trend, above50, close200, below200, mom_ok, extended, overbought, A, B, C, b_loc, c_loc, ok):
+    if not close200:
+        return f"below SMA200 by {below200:.1f}% (more than {NEAR200_PCT * 100:.0f}%)"
+    if not above50:
+        return f"below SMA50 by {(1 - a['px'] / a['sma50']) * 100:.1f}%"
+    if not a["sma50_up"]:
+        return "SMA50 falling"
+    if ok(A) and not mom_ok:
+        return f"momentum not confirmed (MACD below signal or RSI {a['rsi']:.0f} outside {RSI_MIN}-{RSI_MAX})"
+    if ok(A) and extended:
+        return "extended above SMA50"
+    # trend fine: report the entry that comes closest (highest ratio to target 2 among the usable ones)
+    opts = [("buy now", A, True), ("pullback", B, b_loc), ("breakout", C, c_loc)]
+    live = [(p["rr2"], l, p) for l, p, loc in opts if p and loc]
+    if not live:
+        if B and not b_loc:
+            return "price too far above the pullback level and no breakout level close"
+        return "no usable entry level"
+    _, label, p = max(live, key=lambda x: x[0])
+    msg = _fail(p, label, MIN_RR1)
+    if not trend:
+        msg = f"{below200:.1f}% under SMA200; " + msg if msg else f"{below200:.1f}% under SMA200"
+    return msg
+
+
 def evaluate(a):
     px = a["px"]
     trend = px > a["sma50"] and a["sma50_up"] and px > a["sma200"]
@@ -252,26 +295,64 @@ def evaluate(a):
     notes = []
     state = "No setup"
     ok = lambda p: p and p["rr2"] >= MIN_RR and p["rr1"] >= MIN_RR1 and p["risk_pct"] <= MAX_RISK_PCT
+    near_ok = lambda p: p and p["rr2"] >= MIN_RR and p["rr1"] >= NEAR_MIN_RR1 and p["risk_pct"] <= MAX_RISK_PCT
     near200 = px >= 0.9 * a["sma200"]
+    below200 = (1 - px / a["sma200"]) * 100          # % under the 200-day (negative when above)
+    close200 = px >= (1 - NEAR200_PCT) * a["sma200"]  # above, or at most 5% under
+    soft_trend = above50 and a["sma50_up"] and close200   # full trend, or just under the 200-day
+    b_loc = bool(pb) and px <= pb * (1 + PULLBACK_WATCH_MAX_ABOVE)
+    c_loc = bool(r1) and px >= r1 * (1 - BREAKOUT_WATCH_MAX_BELOW)
+    mode = ""
     if trend and mom_ok and not extended and ok(A):
         state = "Buy zone"
-    elif trend and ok(B) and px <= pb * (1 + PULLBACK_WATCH_MAX_ABOVE):
+    elif soft_trend and ok(B) and b_loc:
         state = "Pullback watch"
+        if not trend:
+            notes.append(f"{below200:.1f}% under SMA200")
         if overbought:
             notes.append("overbought now")
         if extended:
             notes.append("extended above SMA50")
         if A and not ok(A):
             notes.append("ratio too low now")
-    elif above50 and a["sma50_up"] and near200 and ok(C) and r1 and px >= r1 * (1 - BREAKOUT_WATCH_MAX_BELOW):
+    elif above50 and a["sma50_up"] and near200 and ok(C) and c_loc:
         state = "Breakout watch"
     if state == "Breakout watch" and overbought:
         notes.append("overbought now")
+
+    # Near setup: one narrow miss (ratio to target 1 just under the minimum, price a little under the 200-day, or a falling 50-day)
+    cands = []
+    if above50 and close200 and state == "No setup":
+        for md, p, loc in (("A", A, mom_ok and not extended), ("B", B, b_loc), ("C", C, c_loc)):
+            if loc and near_ok(p):
+                cands.append((p["rr2"], md, p))
+        if cands:
+            _, mode, p = max(cands, key=lambda x: x[0])
+            state = "Near setup"
+            miss = []
+            if not trend:
+                miss.append(f"{below200:.1f}% under SMA200" if below200 > 0 else "SMA200 not yet cleared")
+            if not a["sma50_up"]:
+                miss.append("SMA50 falling")
+            if p["rr1"] < MIN_RR1:
+                miss.append(f"ratio to T1 {p['rr1']:.2f} (min {MIN_RR1:.1f})")
+            if mode == "B":
+                miss.append("wait for pullback")
+            elif mode == "C":
+                miss.append("needs a close above the resistance")
+            notes.extend(miss)
     if A and A["risk_pct"] > MAX_RISK_PCT:
         notes.append("stop too wide")
     if A and A["atr_targets"]:
         notes.append("no resistance overhead: ATR targets")
-    return dict(state=state, trend=trend, extended=extended, A=A, B=B, B_level=pb, B_label=pb_label, C=C, C_level=r1, notes="; ".join(notes))
+
+    # reason: for stocks without a Buy zone, the first rule that stops them
+    reason = ""
+    if state == "No setup":
+        reason = _reason(a, trend, above50, close200, below200, mom_ok, extended, overbought, A, B, C, b_loc, c_loc, ok)
+    if state == "No setup":
+        mode = ""
+    return dict(state=state, trend=trend, extended=extended, A=A, B=B, B_level=pb, B_label=pb_label, C=C, C_level=r1, notes="; ".join(notes), reason=reason, mode=mode)
 
 
 # ============================================================
@@ -286,7 +367,7 @@ def row_for(t, df, tiers, sectors, watch):
              price=round(a["px"], 2), rsi=round(a["rsi"], 1), sma50=round(a["sma50"], 2), sma200=round(a["sma200"], 2),
              pct_above_sma50=round((a["px"] / a["sma50"] - 1) * 100, 1), pct_vs_sma200=round((a["px"] / a["sma200"] - 1) * 100, 1),
              atr_pct=round(a["atr"] / a["px"] * 100, 1), macd_up=a["macd_up"], obv_up=a["obv_up"], trend_ok=e["trend"],
-             extended=e["extended"], high_52w=round(a["hi52"], 2), notes=e["notes"], pullback_label=e["B_label"])
+             extended=e["extended"], high_52w=round(a["hi52"], 2), notes=e["notes"], reason=e["reason"], near_mode=e["mode"], pullback_label=e["B_label"])
     for key in ("A", "B", "C"):
         p = e[key]
         for f in ("entry", "stop", "risk_pct", "t1", "t2", "rr1", "rr2", "be_win"):
@@ -391,17 +472,23 @@ def table(df, mode, state):
     th = "".join(f'<th style="text-align:left;padding:3px 8px;background:#eee;font-size:12px;">{x}</th>' for x in head)
     body = ""
     for _, r in df.head(LIST_ROWS).iterrows():
-        trend = "Above 50 and 200" if r["trend_ok"] else ("Above SMA50" if r["price"] > r["sma50"] else "Below SMA50")
+        mode_all = mode
+        if mode == "auto":
+            mode = r["near_mode"] or "A"
+        trend = "Above 50 and 200" if r["trend_ok"] else ("Above SMA50, near SMA200" if r["price"] > r["sma50"] and r["pct_vs_sma200"] >= -NEAR200_PCT * 100 else ("Above SMA50" if r["price"] > r["sma50"] else "Below SMA50"))
         note = r["notes"]
         if mode == "B":
             note = (f"Wait for {r['pullback_label']}" if r["pullback_label"] else "Wait for pullback") + ("; " + note if note else "")
         if mode == "C":
             note = "Close above this level first"
+        if state == "Near setup":
+            note = r["notes"] or "-"
         cells = [r["ticker"].replace(".NS", ""), r["tier"] or "(watchlist)", fmt(r["price"], 1), trend, fmt(r["rsi"]),
                  fmt(r[f"{mode}_entry"], 1), fmt(r[f"{mode}_stop"], 1), fmt(r[f"{mode}_risk_pct"], 1, suf="%"), fmt(r[f"{mode}_t1"], 1),
-                 fmt(r[f"{mode}_t2"], 1), fmt(r[f"{mode}_rr1"], 1, suf=":1"), fmt(r[f"{mode}_rr2"], 1, suf=":1"),
+                 fmt(r[f"{mode}_t2"], 1), fmt(r[f"{mode}_rr1"], 2, suf=":1"), fmt(r[f"{mode}_rr2"], 1, suf=":1"),
                  fmt(r[f"{mode}_be_win"], 0, suf="%"), note or "-"]
         body += "<tr>" + "".join(f'<td style="padding:3px 8px;font-size:12px;border-bottom:1px solid #eee;">{c}</td>' for c in cells) + "</tr>"
+        mode = mode_all
     extra = f"<p style='font-size:12px;'>{len(df) - LIST_ROWS} more in the CSV.</p>" if len(df) > LIST_ROWS else ""
     return f"<table style='border-collapse:collapse;'><tr>{th}</tr>{body}</table>{extra}"
 
@@ -410,7 +497,7 @@ def email_html(res, new_buy, summary, warns, n_scanned):
     h = f'<html><body style="font-family:Arial,sans-serif;font-size:13px;"><h2>Setup Tracker, {datetime.now().strftime("%d %b %Y")}</h2>'
     cnt = res["state"].value_counts()
     h += (f"<p>{n_scanned} stocks scanned (watchlist plus every tiered stock in the shortlists): <b>{cnt.get('Buy zone', 0)}</b> in the buy zone, "
-          f"{cnt.get('Pullback watch', 0)} on pullback watch, {cnt.get('Breakout watch', 0)} on breakout watch. A timing aid for names you already like, "
+          f"{cnt.get('Pullback watch', 0)} on pullback watch, {cnt.get('Breakout watch', 0)} on breakout watch, {cnt.get('Near setup', 0)} near a setup. A timing aid for names you already like, "
           "not a buy list.</p>")
     for w in warns:
         h += f'<p style="color:#a00;">{w}</p>'
@@ -420,9 +507,10 @@ def email_html(res, new_buy, summary, warns, n_scanned):
     for state, mode, intro in (
         ("Buy zone", "A", "Trend intact, momentum fine, not overbought, and buying now pays at least {r}:1 to target 2. Entry is the last close."),
         ("Pullback watch", "B", "Good stock in an uptrend, but buying now does not pay enough or it is overbought or extended. Entry shown is the pullback level to wait for."),
-        ("Breakout watch", "C", "Price is just under a resistance. Entry shown is a close above it; targets are the next levels after it.")):
-        d = res[res["state"] == state].sort_values(f"{mode}_rr2", ascending=False)
-        h += f"<h3>{state} ({len(d)})</h3><p style='font-size:12px;'>{intro.format(r=MIN_RR)}</p>"
+        ("Breakout watch", "C", "Price is just under a resistance. Entry shown is a close above it; targets are the next levels after it."),
+        ("Near setup", "auto", "Misses one rule narrowly (see the Note column): for example a ratio to target 1 just under {m1:.1f}, or price a little under the 200-day. Not a buy signal; worth watching. Entry shown is the best of buy now, pullback or breakout.")):
+        d = res[res["state"] == state].sort_values("A_rr2" if mode == "auto" else f"{mode}_rr2", ascending=False)
+        h += f"<h3>{state} ({len(d)})</h3><p style='font-size:12px;'>{intro.format(r=MIN_RR, m1=MIN_RR1)}</p>"
         h += table(d, mode, state) if len(d) else "<p style='font-size:12px;'>None today.</p>"
     h += f"<h3>Signal log</h3><p style='font-size:12px;'>{summary}</p>"
     h += f"""<h3>How to read this</h3><p style="font-size:12px;">Levels come from past prices: swing highs and lows, the 50-day and 200-day averages and the 52-week high. The stop is the nearest swing-low
