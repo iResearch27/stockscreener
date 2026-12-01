@@ -219,7 +219,7 @@ def main():
             f.write("\n".join(cands) + "\n")
     print(f"{len(cands)} candidates; {len(new)} new")
     m.send_email(f"Universe Pre-filter, {datetime.now().strftime('%d %b %Y')}" + (" [CHECK DATA]" if warns else ""),
-                 email_html(d, rep, len(elig), warns, new))
+                 email_html(d, rep, len(elig), warns, new), once_key="universe_prefilter")
 
 
 if __name__ == "__main__":

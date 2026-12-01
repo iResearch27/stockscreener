@@ -562,11 +562,46 @@ def build_email_html(df, nifty_return, data_as_of="", warns=None):
     """
 
 
-def send_email(subject, html_body, attachments=None):
-    """attachments: optional list of file paths sent with the email (a CSV with the full list cannot be clipped by Gmail)."""
+def _week_tag():
+    """ISO week in IST, e.g. 2026-W49, used to send some emails only once a week."""
+    from datetime import timedelta, timezone
+    now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    y, w, _ = now.isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def _sent_marker(key):
+    return os.path.join("results", f"email_sent_{key}.txt")
+
+
+def email_due(key):
+    """True if the email for this key should go out now. With EMAIL_ONCE_PER_WEEK=1 (set in the weekly workflows) the email goes
+    out once per ISO week: the workflows run on several weekdays so one dropped or late GitHub run cannot lose the week.
+    A manual run (workflow_dispatch) always sends."""
+    if os.environ.get("EMAIL_ONCE_PER_WEEK") != "1" or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        return True
+    try:
+        return open(_sent_marker(key)).read().strip() != _week_tag()
+    except OSError:
+        return True
+
+
+def mark_sent(key):
+    os.makedirs("results", exist_ok=True)
+    with open(_sent_marker(key), "w") as f:
+        f.write(_week_tag())
+
+
+def send_email(subject, html_body, attachments=None, once_key=None):
+    """attachments: optional list of file paths sent with the email (a CSV with the full list cannot be clipped by Gmail).
+    once_key: if given, the email is skipped when one with this key was already sent this week (see email_due).
+    Returns True if sent."""
     if os.environ.get("SKIP_EMAIL") == "1":
         print(f"SKIP_EMAIL is set: not sending '{subject}'.")
-        return
+        return False
+    if once_key and not email_due(once_key):
+        print(f"'{subject}' not sent: this week's {once_key} email has already gone out.")
+        return False
     sender = os.environ["GMAIL_USER"]
     password = os.environ["GMAIL_APP_PASSWORD"]
     recipient = os.environ.get("ALERT_RECIPIENT", sender)
@@ -590,6 +625,9 @@ def send_email(subject, html_body, attachments=None):
         server.login(sender, password)
         server.sendmail(sender, recipient, msg.as_string())
     print("Email sent.")
+    if once_key:
+        mark_sent(once_key)
+    return True
 
 
 # ============================================================

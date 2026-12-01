@@ -127,7 +127,7 @@ def main():
         print(f"  floor {money(fl)}: {int((df['history_ok'] & df['price_ok'] & (df['turnover'] >= fl)).sum())} stocks")
     os.makedirs(os.path.dirname(OUT_FILE), exist_ok=True)
     df.assign(run_date=datetime.now().strftime("%Y-%m-%d")).to_csv(OUT_FILE, index=False)
-    m.send_email(f"Universe Screen, {datetime.now().strftime('%d %b %Y')}", email_html(df, len(tickers), missing, warns))
+    m.send_email(f"Universe Screen, {datetime.now().strftime('%d %b %Y')}", email_html(df, len(tickers), missing, warns), once_key="universe_screen")
 
 
 if __name__ == "__main__":

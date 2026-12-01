@@ -238,7 +238,10 @@ def main():
             print("Could not send the problem email:", ex)
         sys.exit(0)
     prev_path = os.path.join(RES, "shortlist.csv")
-    changes = tier_changes(prev_path, j)
+    # "Changes since the last run" compare with the version in the last email sent, not with yesterday's run: this workflow
+    # may run on several days a week (the email goes out once a week), so the baseline only moves when an email is sent.
+    base_path = os.path.join(RES, "shortlist_last_email.csv")
+    changes = tier_changes(base_path if os.path.exists(base_path) else prev_path, j)
     save(j, prev_path)
     print(j["tier"].value_counts().to_string())
     # New ideas: universe candidates (only when the universe workflow has produced its three results files)
@@ -247,7 +250,8 @@ def main():
         ju, uwarns = build("universe_")
         if ju is not None:
             upath = os.path.join(RES, "universe_shortlist.csv")
-            uchanges = tier_changes(upath, ju)
+            ubase = os.path.join(RES, "universe_shortlist_last_email.csv")
+            uchanges = tier_changes(ubase if os.path.exists(ubase) else upath, ju)
             save(ju, upath)
             print("New ideas:", ju["tier"].value_counts().to_dict())
         else:
@@ -256,11 +260,14 @@ def main():
     for w in warns + uwarns:
         print("WARNING:", w)
     stamp = datetime.now().strftime("%d %b %Y %H:%M")        # the time keeps Gmail from folding a same-day re-run into the earlier email
-    m.send_email(f"Combined Shortlist, {stamp}" + (" [CHECK DATA]" if warns else ""), email_html(j, warns, changes),
-                 attachments=[prev_path])
+    import shutil
+    if m.send_email(f"Combined Shortlist, {stamp}" + (" [CHECK DATA]" if warns else ""), email_html(j, warns, changes),
+                    attachments=[prev_path], once_key="combined_shortlist"):
+        shutil.copyfile(prev_path, base_path)
     if ju is not None:
-        m.send_email(f"New Ideas, {stamp}" + (" [CHECK DATA]" if uwarns else ""), new_ideas_html(ju, uwarns, uchanges),
-                     attachments=[os.path.join(RES, "universe_shortlist.csv")])
+        if m.send_email(f"New Ideas, {stamp}" + (" [CHECK DATA]" if uwarns else ""), new_ideas_html(ju, uwarns, uchanges),
+                        attachments=[os.path.join(RES, "universe_shortlist.csv")], once_key="new_ideas"):
+            shutil.copyfile(os.path.join(RES, "universe_shortlist.csv"), ubase)
 
 
 if __name__ == "__main__":

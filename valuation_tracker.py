@@ -458,7 +458,7 @@ def main():
     os.makedirs("results", exist_ok=True)
     df_out.assign(run_date=datetime.now().strftime("%Y-%m-%d")).to_csv(f"results/{m.RESULTS_PREFIX}valuation.csv", index=False)
     html = build_email_html(df, len(tickers), info, lender_ref, has_hist)
-    m.send_email(f"Valuation Tracker, {datetime.now().strftime('%d %b %Y')}", html)
+    m.send_email(f"Valuation Tracker, {datetime.now().strftime('%d %b %Y')}", html, once_key="valuation")
 
 
 if __name__ == "__main__":
