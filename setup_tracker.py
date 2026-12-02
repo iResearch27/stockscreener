@@ -330,15 +330,17 @@ def evaluate(a):
     # Near setup: one narrow miss (ratio to target 1 just under the minimum, price a little under the 200-day, or a falling 50-day)
     cands = []
     if above50 and close200 and state == "No setup":
-        for md, p, loc in (("A", A, mom_ok and not extended), ("B", B, b_loc), ("C", C, c_loc)):
+        # preference: buy now, then pullback, then breakout (the breakout has not happened yet, its tight stop flatters the ratio,
+        # and it is only credible while the 50-day is rising)
+        for md, p, loc in (("A", A, mom_ok and not extended), ("B", B, b_loc), ("C", C, c_loc and a["sma50_up"])):
             if loc and near_ok(p):
-                cands.append((p["rr2"], md, p))
+                cands.append((md, p))
         if cands:
-            _, mode, p = max(cands, key=lambda x: x[0])
+            mode, p = cands[0]
             state = "Near setup"
             miss = []
-            if not trend:
-                miss.append(f"{below200:.1f}% under SMA200" if below200 > 0 else "SMA200 not yet cleared")
+            if below200 > 0:
+                miss.append(f"{below200:.1f}% under SMA200")
             if not a["sma50_up"]:
                 miss.append("SMA50 falling")
             if p["rr1"] < MIN_RR1:
@@ -493,7 +495,11 @@ def deliv_text(r):
     if lab == "thin":
         return "thin volume"
     x = r.get("deliv_updown", np.nan)
-    return f"{lab} ({x:.1f}x)" if pd.notna(x) else lab
+    txt = f"{lab} ({x:.1f}x)" if pd.notna(x) else lab
+    q = r.get("deliv_qty_x", np.nan)
+    if pd.notna(q) and q >= dv.SPIKE_X:
+        txt += f"; latest day {q:.0f}x normal"
+    return txt
 
 
 def table(df, mode, state):
@@ -539,7 +545,7 @@ def email_html(res, new_buy, summary, warns, n_scanned):
         ("Buy zone", "A", "Trend intact, momentum fine, not overbought, and buying now pays at least {r}:1 to target 2. Entry is the last close."),
         ("Pullback watch", "B", "Good stock in an uptrend, but buying now does not pay enough or it is overbought or extended. Entry shown is the pullback level to wait for."),
         ("Breakout watch", "C", "Price is just under a resistance. Entry shown is a close above it; targets are the next levels after it."),
-        ("Near setup", "auto", "Misses one rule narrowly (see the Note column): for example a ratio to target 1 just under {m1:.1f}, or price a little under the 200-day. Not a buy signal; worth watching. Entry shown is the best of buy now, pullback or breakout.")):
+        ("Near setup", "auto", "Misses one rule narrowly (see the Note column): for example a ratio to target 1 just under {m1:.1f}, or price a little under the 200-day. Not a buy signal; worth watching. Entry shown is buy now if it qualifies, otherwise the pullback, otherwise the breakout.")):
         d = res[res["state"] == state].sort_values("A_rr2" if mode == "auto" else f"{mode}_rr2", ascending=False)
         h += f"<h3>{state} ({len(d)})</h3><p style='font-size:12px;'>{intro.format(r=MIN_RR, m1=MIN_RR1)}</p>"
         h += table(d, mode, state) if len(d) else "<p style='font-size:12px;'>None today.</p>"
@@ -551,7 +557,7 @@ Ratio = (target - entry) / (entry - stop). Win rate needed = 1 / (1 + ratio) for
 price above the 50-day (rising) and 200-day averages, MACD above its signal, RSI between {RSI_MIN} and {RSI_MAX}, and not extended
 ({EXTENDED_ATR:.0f} ATRs or more above the 50-day). Levels say where the price turned before, not where it will turn next: check the news and the results calendar.</p>
 <p style="font-size:12px;">Delivery column: over the last 20 sessions, the average shares delivered (not squared off the same day) on up days divided by the average on down days.
-Accumulation = 1.3x or more (buyers taking delivery on rises), Distribution = 0.77x or less, Neutral in between; "thin volume" = too little trading to read. It is shown for information only
+Accumulation = 1.6x or more (buyers taking delivery on rises), Distribution = 0.77x or less, Neutral in between; "thin volume" = too little trading to read. It is shown for information only
 and does not change any state; the signal log records the reading at signal time so we can later check whether it helped. It cannot tell who is buying and who is selling.</p></body></html>"""
     return h
 

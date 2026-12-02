@@ -92,8 +92,10 @@ LOOKBACK_WEEKDAYS = 32      # weekdays checked for missing days on each run (fir
 WINDOW = 20                 # sessions behind the accumulation/distribution reading
 MIN_SESSIONS = 10           # fewer than this: no reading
 MIN_SIDE_DAYS = 3           # needs at least this many up days and down days in the window
-ACC_RATIO = 1.3             # delivered quantity on up days / on down days at or above this: accumulation
+ACC_RATIO = 1.6             # delivered quantity on up days / on down days at or above this: accumulation (about the top quarter of a typical list; the median is 1.26)
 DIST_RATIO = 1 / 1.3        # at or below this: distribution
+CAP_X = 3.0               # for the up/down ratio, no single day counts for more than this many times the stock's median delivered quantity
+SPIKE_X = 4.0             # latest day at or above this many times the 20-day average: flagged in the email
 MIN_TRADED_VALUE = 25e5     # median daily traded value (rupees) below this: too thin to read
 
 
@@ -168,6 +170,9 @@ def metrics_for(h, window=WINDOW):
         out["deliv_label"] = "thin"
         return out
     d = h.dropna(subset=["deliv_qty", "chg"])
+    med = h["deliv_qty"].median()
+    if med and med > 0:        # a one-off block or index-rebalance day must not decide the reading
+        d = d.assign(deliv_qty=d["deliv_qty"].clip(upper=CAP_X * med))
     up, dn = d[d["chg"] > 0], d[d["chg"] < 0]
     if len(up) >= MIN_SIDE_DAYS and len(dn) >= MIN_SIDE_DAYS and dn["deliv_qty"].mean() > 0:
         r = float(up["deliv_qty"].mean() / dn["deliv_qty"].mean())
