@@ -2,24 +2,40 @@ name: Momentum Tracker
 
 on:
   schedule:
-    # 4:10 PM IST (10:40 UTC), Monday to Friday, shortly after the other trackers
+    # First schedule 4:10 PM IST (10:40 UTC), Mon-Fri (after NSE closes at 3:30 PM IST)
+    # Three schedules a few hours apart: GitHub runs scheduled workflows late or drops them. The gate step lets only the first one that fires do the work.
     - cron: "40 10 * * 1-5"
+    - cron: "40 13 * * 1-5"
+    - cron: "40 16 * * 1-5"
   workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
 
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Skip if this trading day has already run
+        id: gate
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/session_gate.sh
 
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
         with:
           python-version: "3.11"
 
       - name: Install dependencies
+        if: steps.gate.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: Run momentum tracker
+        if: steps.gate.outputs.skip != 'true'
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
