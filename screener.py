@@ -18,7 +18,7 @@ import yfinance as yf
 # ============================================================
 # CONFIG
 # ============================================================
-STOCKS_FILE = "stocks.txt"
+STOCKS_FILE = "watchlist.txt"   # one shared list for all trackers
 LOOKBACK_PERIOD = "2y"      # need 200+ trading days of history for SMA200
 BATCH_SIZE = 50             # tickers per yfinance batch request
 MIN_CONFIRMED_SCORE = 4     # out of 6
@@ -47,8 +47,29 @@ STAB_MIN_EARLY_SCORE = 2         # stabilizing table only lists stocks with at l
 # DATA FETCH
 # ============================================================
 def load_tickers(path):
+    """One ticker per line; blank lines and # comments ignored; duplicates removed (first one kept)."""
+    seen, out = set(), []
     with open(path) as f:
-        return [line.strip() for line in f if line.strip() and not line.startswith("#")]
+        for line in f:
+            t = line.strip().upper()
+            if t and not t.startswith("#") and t not in seen:
+                seen.add(t)
+                out.append(t)
+    return out
+
+
+def drop_partial_bar(df):
+    """A scheduled run that GitHub delays into the NSE session (before 15:45 IST) would see today's unfinished bar: drop it."""
+    from datetime import timedelta, timezone
+    now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    try:
+        last = df.index[-1]
+        last_date = last.date() if hasattr(last, "date") else last
+        if last_date == now.date() and (now.hour, now.minute) < (15, 45) and now.weekday() < 5:
+            return df.iloc[:-1]
+    except Exception:
+        pass
+    return df
 
 
 def fetch_data(tickers, batch_size=BATCH_SIZE):
@@ -79,7 +100,7 @@ def fetch_data(tickers, batch_size=BATCH_SIZE):
                 tdf = df if len(batch) == 1 else df[t]
                 # Drop rows with no Close (Yahoo sometimes returns a partial/unfinalized
                 # latest-day row with NaN Close, which would make every metric "nan").
-                tdf = tdf.dropna(subset=["Close"])
+                tdf = drop_partial_bar(tdf.dropna(subset=["Close"]))
                 if len(tdf) < 210:
                     print(f"  Skipping {t}: insufficient history ({len(tdf)} rows)")
                     continue

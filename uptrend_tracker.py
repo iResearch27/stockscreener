@@ -55,6 +55,20 @@ def load_tickers(path):
     return out
 
 
+def drop_partial_bar(df):
+    """A scheduled run that GitHub delays into the NSE session (before 15:45 IST) would see today's unfinished bar: drop it."""
+    from datetime import timedelta, timezone
+    now = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+    try:
+        last = df.index[-1]
+        last_date = last.date() if hasattr(last, "date") else last
+        if last_date == now.date() and (now.hour, now.minute) < (15, 45) and now.weekday() < 5:
+            return df.iloc[:-1]
+    except Exception:
+        pass
+    return df
+
+
 def fetch_data(tickers, batch_size=BATCH_SIZE):
     """Download price history in batches, with basic retry on failure."""
     data = {}
@@ -83,7 +97,7 @@ def fetch_data(tickers, batch_size=BATCH_SIZE):
                 tdf = flatten_columns(df) if len(batch) == 1 else df[t]
                 # Drop rows with no Close (Yahoo sometimes returns a partial/unfinalized
                 # latest-day row with NaN Close, which would make every metric "nan").
-                tdf = tdf.dropna(subset=["Close"])
+                tdf = drop_partial_bar(tdf.dropna(subset=["Close"]))
                 if len(tdf) < 260:
                     print(f"  Skipping {t}: insufficient history ({len(tdf)} rows)")
                     continue
@@ -107,7 +121,7 @@ def flatten_columns(df):
 def fetch_benchmark():
     df = yf.download(BENCHMARK_TICKER, period=LOOKBACK_PERIOD, interval="1d",
                       auto_adjust=True, progress=False)
-    return flatten_columns(df).dropna(subset=["Close"])
+    return drop_partial_bar(flatten_columns(df).dropna(subset=["Close"]))
 
 
 # ============================================================
