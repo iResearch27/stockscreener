@@ -1,225 +1,227 @@
 ticker,type,pe,ev_ebitda,pb,roe3,growth,notes,peer_pe,peer_src,premium,peg,hist_prem,pb_per_roe,tag,own_peers,run_date
-NPST.NS,normal,74.03,42.2,7.7,28.52,106.77,5-year profit growth of 107% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,28.64,Screener industry,158.4846368715084,,,,Stretched vs peers,False,2026-12-09
-BSE.NS,normal,49.66,35.26,19.23,36.1,69.36,"Peers not found in the export: MCX, CAMS; 5-year profit growth of 69% a year comes from a low base: PEG not shown",44.88,your peers (3 valid),10.650623885917998,,,,Fair vs peers,True,2026-12-09
-PRUDENT.NS,normal,45.13,30.13,11.68,31.52,37.45,,40.89,your peers (7 valid),10.369283443384703,1.2050734312416556,,,Fair vs peers,True,2026-12-09
-ARROWGREEN.NS,normal,12.95,8.13,3.4,28.25,49.43,,16.7,Screener industry,-22.455089820359287,0.32375,,,Cheap vs peers,False,2026-12-09
-CGPOWER.NS,normal,88.62,58.14,14.16,30.21,69.51,5-year profit growth of 70% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,30.77,Screener industry,188.00779980500488,,,,Stretched vs peers,False,2026-12-09
-ATLANTAELE.NS,normal,48.89,27.82,10.95,34.2,96.12,5-year profit growth of 96% a year comes from a low base: PEG not shown,29.96,Screener industry,63.18424566088117,,,,Stretched vs peers,False,2026-12-09
-GARUDA.NS,normal,9.37,7.02,2.62,29.27,60.48,5-year profit growth of 60% a year comes from a low base: PEG not shown,13.94,Screener industry,-32.783357245337164,,,,Cheap vs peers,False,2026-12-09
-NETWEB.NS,normal,65.27,41.97,11.42,28.97,90.3,5-year profit growth of 90% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,21.05,Screener industry,210.07125890736341,,,,Stretched vs peers,False,2026-12-09
-POLYCAB.NS,normal,35.5,22.4,8.59,22.79,24.3,,20.18,Screener industry,75.91674925668978,1.4609053497942386,,,Stretched vs peers,False,2026-12-09
-MAHABANK.NS,lender,9.37,17.82,2.03,22.75,65.15,,,lenders (P/B per ROE point),-25.697329811311555,,,0.08923076923076922,Cheap vs peers,False,2026-12-09
-MONARCH.NS,normal,13.81,9.22,2.5,26.11,45.56,,17.08,Screener industry,-19.145199063231843,0.34525,,,Fair vs peers,False,2026-12-09
-SOLARINDS.NS,normal,73.26,45.7,21.63,32.18,44.6,"Peers not found in the export: KELTEC; Your peer list has too few valid peers in the export; Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,your peers (2 valid),,,,,Not valued,True,2026-12-09
-TIPSMUSIC.NS,normal,45.17,33.24,31.75,84.6,37.28,,59.96,Screener industry,-24.666444296197465,1.2116416309012876,,,Cheap vs peers,False,2026-12-09
-TRAVELFOOD.NS,normal,27.89,16.09,9.25,36.13,53.93,,85.3,Screener industry,-67.30363423212192,0.69725,,,Cheap vs peers,False,2026-12-09
-SRM.NS,normal,7.61,4.45,2.32,30.92,68.04,5-year profit growth of 68% a year comes from a low base: PEG not shown,13.94,Screener industry,-45.40889526542324,,,,Cheap vs peers,False,2026-12-09
-CRAMC.NS,normal,19.96,14.4,5.45,34.27,41.18,,37.01,Screener industry,-46.06863009997297,0.499,,,Cheap vs peers,False,2026-12-09
-JAIBALAJI.NS,cyclical,28.93,13.25,2.35,31.49,30.06,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-GVT&D.NS,normal,72.52,51.09,32.68,42.28,85.62,5-year profit growth of 86% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,30.77,Screener industry,135.68410789730257,,,,Stretched vs peers,False,2026-12-09
-UTLSOLAR.NS,normal,18.61,12.95,6.18,37.06,72.96,5-year profit growth of 73% a year comes from a low base: PEG not shown,21.17,Screener industry,-12.092583845063775,,,,Fair vs peers,False,2026-12-09
-FIEMIND.NS,cyclical,19.37,11.71,4.36,21.29,39.11,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-PREMIERENE.NS,normal,20.87,13.82,7.2,45.3,131.82,5-year profit growth of 132% a year comes from a low base: PEG not shown,21.28,Screener industry,-1.9266917293233043,,,,Fair vs peers,False,2026-12-09
-TINNARUBR.NS,normal,24.57,15.06,4.94,27.94,238.14,5-year profit growth of 238% a year comes from a low base: PEG not shown,16.21,Screener industry,51.57310302282541,,,,Stretched vs peers,False,2026-12-09
-BETA.NS,normal,34.5,17.22,4.09,22.99,28.76,,32.54,Screener industry,6.023355869698843,1.1995827538247565,,,Fair vs peers,False,2026-12-09
-VIVIANA.NS,normal,10.44,7.98,4.87,48.46,119.23,5-year profit growth of 119% a year comes from a low base: PEG not shown,13.94,Screener industry,-25.107604017216644,,,,Cheap vs peers,False,2026-12-09
-GOKULAGRO.NS,normal,12.96,6.81,3.55,26.26,53.33,,15.38,Screener industry,-15.734720416124837,0.324,,,Fair vs peers,False,2026-12-09
-ADVAIT.NS,normal,30.07,17.85,6.56,23.29,61.54,5-year profit growth of 62% a year comes from a low base: PEG not shown,21.17,Screener industry,42.04062352385449,,,,Rich vs peers,False,2026-12-09
-BANCOINDIA.NS,cyclical,19.67,11.92,5.36,29.66,31.73,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-TBOTEK.NS,normal,59.08,29.56,9.66,24.57,90.49,5-year profit growth of 90% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,26.61,Screener industry,122.02179631717401,,,,Stretched vs peers,False,2026-12-09
-EMMVEE.NS,normal,12.63,8.81,4.08,56.18,157.9,5-year profit growth of 158% a year comes from a low base: PEG not shown,21.28,Screener industry,-40.6484962406015,,,,Cheap vs peers,False,2026-12-09
-CHOLAHLDNG.NS,lender,9.25,9.89,1.5,18.62,24.26,,,lenders (P/B per ROE point),-32.918716032101905,,,0.08055853920515574,Cheap vs peers,False,2026-12-09
-STYL.NS,normal,16.14,9.99,2.97,32.92,84.53,5-year profit growth of 85% a year comes from a low base: PEG not shown,28.64,Screener industry,-43.64525139664804,,,,Cheap vs peers,False,2026-12-09
-PREMIERPOL.NS,normal,22.99,15.4,5.03,24.26,30.48,,19.12,Screener industry,20.240585774058562,0.754265091863517,,,Rich vs peers,False,2026-12-09
-MASTERTR.NS,normal,7.6,5.34,1.19,21.07,29.67,,16.92,Screener industry,-55.08274231678487,0.2561509942703067,,,Cheap vs peers,False,2026-12-09
-FCL.NS,normal,38.06,21.47,5.07,18.77,20.62,,24.86,Screener industry,53.09734513274338,1.845780795344326,,,Stretched vs peers,False,2026-12-09
-APLAPOLLO.NS,cyclical,35.39,21.83,8.1,22.29,27.37,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-JAMNAAUTO.NS,cyclical,20.84,11.8,4.52,21.95,26.65,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-HINDCOPPER.NS,cyclical,25.7,16.85,9.37,22.8,55.16,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-TRENT.NS,normal,89.09,40.34,21.94,28.55,68.68,5-year profit growth of 69% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,27.3,Screener industry,226.33699633699632,,,,Stretched vs peers,False,2026-12-09
-SCHAEFFLER.NS,cyclical,42.04,25.5,9.08,20.03,32.73,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-INGERRAND.NS,normal,43.7,30.56,17.7,42.19,29.53,,36.37,Screener industry,20.153973054715447,1.479850998984084,,,Rich vs peers,False,2026-12-09
-COALINDIA.NS,cyclical,7.08,3.32,1.89,37.89,19.61,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-KFINTECH.NS,normal,44.88,26.53,9.9,23.22,48.28,,39.29,Screener industry,14.227538813947582,1.122,,,Fair vs peers,False,2026-12-09
-KINGFA.NS,normal,36.12,23.03,5.57,20.47,103.41,5-year profit growth of 103% a year comes from a low base: PEG not shown,19.01,Screener industry,90.00526038926877,,,,Stretched vs peers,False,2026-12-09
-VADILALIND.NS,normal,20.65,13.14,4.98,23.87,101.72,5-year profit growth of 102% a year comes from a low base: PEG not shown,31.58,Screener industry,-34.61051298290057,,,,Cheap vs peers,False,2026-12-09
-AUTOAXLES.NS,cyclical,12.96,7.77,2.32,17.49,46.35,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-LLOYDSME.NS,cyclical,18.23,12.66,5.91,37.72,678.57,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-INDOTECH.NS,normal,24.46,16.45,5.94,26.42,71.3,5-year profit growth of 71% a year comes from a low base: PEG not shown,29.96,Screener industry,-18.35781041388518,,,,Fair vs peers,False,2026-12-09
-ECOSMOBLTY.NS,normal,11.34,6.19,2.49,28.44,132.8,5-year profit growth of 133% a year comes from a low base: PEG not shown,26.64,Screener industry,-57.432432432432435,,,,Cheap vs peers,False,2026-12-09
-AJAXENGG.NS,normal,29.39,21.11,4.73,22.81,18.92,"Peers not found in the export: ACE, GUJAPOLLO; Your peer list has too few valid peers in the export; Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,your peers (2 valid),,,,,Not valued,True,2026-12-09
-BLS.NS,normal,12.67,8.43,3.21,32.63,68.24,5-year profit growth of 68% a year comes from a low base: PEG not shown,26.61,Screener industry,-52.38632093198046,,,,Cheap vs peers,False,2026-12-09
-EIHAHOTELS.NS,normal,19.55,12.62,3.01,17.8,43.83,,27.32,Screener industry,-28.440702781844795,0.48875,,,Cheap vs peers,False,2026-12-09
-KROSS.NS,cyclical,26.39,16.91,3.42,16.88,63.5,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-STEELCAS.NS,cyclical,40.57,27.07,8.55,25.88,49.15,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-ASKAUTOLTD.NS,cyclical,36.35,20.64,8.41,25.3,24.73,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-MANORAMA.NS,normal,39.25,25.07,8.62,29.7,74.04,5-year profit growth of 74% a year comes from a low base: PEG not shown,20.06,Screener industry,95.66301096709873,,,,Stretched vs peers,False,2026-12-09
-RRKABEL.NS,normal,30.62,18.94,6.85,19.07,30.54,,20.18,Screener industry,51.73439048562933,1.0026195153896529,,,Stretched vs peers,False,2026-12-09
-AEROFLEX.NS,cyclical,68.66,42.64,12.35,16.36,50.35,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-LAXMIINDIA.NS,lender,8.14,8.49,1.02,14.06,36.53,,,lenders (P/B per ROE point),-39.59058427539554,,,0.07254623044096728,Cheap vs peers,False,2026-12-09
-SWARAJENG.NS,normal,19.42,13.18,8.86,41.58,16.55,,36.37,Screener industry,-46.604344239758035,1.173413897280967,,,Cheap vs peers,False,2026-12-09
-KOTHARIPET.NS,normal,9.22,6.28,1.67,24.25,26.43,,10.77,Screener industry,-14.391829155060343,0.3488460083238744,,,Fair vs peers,False,2026-12-09
-PERSISTENT.NS,normal,55.82,34.41,11.61,25.57,35.85,Premium over 100%: check the peer group,18.38,Screener industry,203.69967355821547,1.5570432357043236,,,Stretched vs peers,False,2026-12-09
-SUZLON.NS,normal,21.63,15.23,4.78,38.46,45.17,,30.77,Screener industry,-29.704257393565157,0.54075,,,Cheap vs peers,False,2026-12-09
-IIFLCAPS.NS,normal,16.43,10.42,2.9,24.85,15.96,,17.08,Screener industry,-3.805620608899285,1.0294486215538847,,,Fair vs peers,False,2026-12-09
-UNIVASTU.NS,normal,13.36,9.15,3.86,19.8,19.46,,13.94,Screener industry,-4.160688665710188,0.6865364850976361,,,Fair vs peers,False,2026-12-09
-REFEX.NS,cyclical,9.69,5.57,1.8,19.11,42.66,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-PRICOLLTD.NS,cyclical,26.23,14.79,5.4,19.53,39.54,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-DIXON.NS,normal,52.85,30.4,13.9,27.47,43.44,,30.75,Screener industry,71.869918699187,1.32125,,,Stretched vs peers,False,2026-12-09
-STYLAMIND.NS,normal,31.72,22.48,6.16,21.91,21.38,,27.9,Screener industry,13.691756272401445,1.4836295603367633,,,Fair vs peers,False,2026-12-09
-NDRAUTO.NS,cyclical,24.77,15.28,4.53,18.25,48.94,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-TATACAP.NS,lender,24.33,15.66,3.02,13.25,34.06,,,lenders (P/B per ROE point),89.79328767780797,,,0.22792452830188678,Stretched vs peers,False,2026-12-09
-JSLL.NS,normal,18.69,11.08,7.75,49.35,84.53,5-year profit growth of 85% a year comes from a low base: PEG not shown,,-,,,,,Not valued,False,2026-12-09
-ANANDRATHI.NS,normal,86.19,60.77,29.83,42.24,54.69,,45.69,Screener industry,88.64084044648719,2.15475,,,Stretched vs peers,False,2026-12-09
-AJANTPHARM.NS,normal,32.78,22.01,8.56,25.21,11.62,Peers not found in the export: GLENMARK,32.0,your peers (7 valid),2.4375000000000036,2.8209982788296046,,,Fair vs peers,True,2026-12-09
-BLUEJET.NS,normal,34.1,22.7,4.23,23.81,11.71,,32.76,Screener industry,4.090354090354098,2.9120409906063194,,,Fair vs peers,False,2026-12-09
-HEXT.NS,normal,19.34,11.63,4.43,23.72,18.49,,18.38,Screener industry,5.223068552774768,1.0459707950243375,,,Fair vs peers,False,2026-12-09
-DLINKINDIA.NS,normal,13.07,9.06,3.1,19.92,23.39,,18.07,Screener industry,-27.67017155506364,0.5587858058999573,,,Cheap vs peers,False,2026-12-09
-DYCL.NS,normal,17.47,10.88,3.26,20.23,53.19,,20.23,Screener industry,-13.643104300543751,0.43674999999999997,,,Fair vs peers,False,2026-12-09
-ICEMAKE.NS,normal,97.47,29.09,3.9,18.36,27.56,Premium over 100%: check the peer group,30.5,Screener industry,219.57377049180326,3.5366473149492017,,,Stretched vs peers,False,2026-12-09
-HSCL.NS,normal,32.61,21.98,5.41,16.71,73.67,5-year profit growth of 74% a year comes from a low base: PEG not shown,35.78,Screener industry,-8.85969815539408,,,,Fair vs peers,False,2026-12-09
-JSFB.NS,lender,9.37,13.22,0.91,14.0,28.81,,,lenders (P/B per ROE point),-45.87434800910195,,,0.065,Cheap vs peers,False,2026-12-09
-NAM-INDIA.NS,normal,39.25,29.24,13.91,31.94,17.59,,37.39,Screener industry,4.974592136935008,2.231381466742467,,,Fair vs peers,False,2026-12-09
-MPSLTD.NS,normal,18.95,12.0,5.12,28.7,22.58,Premium over 100%: check the peer group,8.54,Screener industry,121.8969555035129,0.8392382639503986,,,Stretched vs peers,False,2026-12-09
-JARO.NS,normal,14.9,9.81,2.25,26.86,71.51,5-year profit growth of 72% a year comes from a low base: PEG not shown,16.75,Screener industry,-11.044776119402988,,,,Fair vs peers,False,2026-12-09
-KAMDHENU.NS,cyclical,11.6,8.09,2.42,22.77,28.73,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-BALUFORGE.NS,cyclical,21.81,17.15,3.49,22.23,102.41,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-POWERINDIA.NS,normal,107.94,72.66,23.35,17.98,53.68,"P/E missing, negative or above 100",,-,,,,,Not valued,False,2026-12-09
-KMEW.NS,cyclical,65.37,48.1,11.12,21.6,64.48,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-TIMKEN.NS,normal,53.37,32.55,7.29,15.91,22.7,"Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,-,,,,,Not valued,False,2026-12-09
-SATIN.NS,lender,5.24,6.19,0.88,13.28,91.27,,,lenders (P/B per ROE point),-44.820929388333774,,,0.06626506024096386,Cheap vs peers,False,2026-12-09
-CGCL.NS,lender,17.04,12.41,2.83,12.62,39.93,,,lenders (P/B per ROE point),86.73118997225589,,,0.22424722662440572,Stretched vs peers,False,2026-12-09
-SHILCTECH.NS,normal,28.06,20.04,6.6,46.07,95.57,5-year profit growth of 96% a year comes from a low base: PEG not shown,21.17,Screener industry,32.546055739253646,,,,Rich vs peers,False,2026-12-09
-HINDZINC.NS,cyclical,10.88,7.08,7.51,68.75,12.13,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-INDRAMEDCO.NS,normal,16.98,9.94,4.01,28.7,132.01,5-year profit growth of 132% a year comes from a low base: PEG not shown,50.8,Screener industry,-66.5748031496063,,,,Cheap vs peers,False,2026-12-09
-EIEL.NS,normal,16.69,9.72,2.21,23.99,85.04,5-year profit growth of 85% a year comes from a low base: PEG not shown,16.69,Screener industry,0.0,,,,Fair vs peers,False,2026-12-09
-ADVANCE.NS,cyclical,16.99,10.52,2.21,24.03,31.27,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-PRECWIRE.NS,normal,37.93,21.73,7.07,18.63,31.38,Premium over 100%: check the peer group,14.17,Screener industry,167.67819336626678,1.208731676226896,,,Stretched vs peers,False,2026-12-09
-SMLMAH.NS,normal,61.27,33.82,13.65,38.16,26.15,Premium over 100%: check the peer group,24.18,Screener industry,153.39123242349052,2.3430210325047804,,,Stretched vs peers,False,2026-12-09
-RADHIKAJWE.NS,normal,8.08,6.17,1.53,20.61,27.02,,16.87,Screener industry,-52.104327208061655,0.2990377498149519,,,Cheap vs peers,False,2026-12-09
-SHRIPISTON.NS,cyclical,32.83,17.74,4.73,23.04,45.08,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-MAPMYINDIA.NS,normal,29.27,17.89,4.67,16.91,20.02,,27.62,Screener industry,5.973931933381604,1.462037962037962,,,Fair vs peers,False,2026-12-09
-JASH.NS,normal,37.36,23.79,6.17,19.82,20.09,,30.6,Screener industry,22.091503267973845,1.8596316575410652,,,Rich vs peers,False,2026-12-09
-HAPPYFORGE.NS,cyclical,47.55,29.61,7.31,16.13,28.18,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-MODIS.NS,normal,24.95,18.96,5.13,18.47,138.22,5-year profit growth of 138% a year comes from a low base: PEG not shown,23.84,Screener industry,4.656040268456363,,,,Fair vs peers,False,2026-12-09
-MASFIN.NS,lender,11.02,10.05,1.43,14.1,21.02,,,lenders (P/B per ROE point),-15.548628099308004,,,0.10141843971631205,Fair vs peers,False,2026-12-09
-GLAXO.NS,normal,40.34,28.09,24.27,43.48,15.12,,32.48,Screener industry,24.19950738916259,2.667989417989418,,,Rich vs peers,False,2026-12-09
-ECLERX.NS,normal,19.64,11.58,4.88,25.69,21.2,,22.42,Screener industry,-12.399643175735953,0.9264150943396227,,,Fair vs peers,False,2026-12-09
-IKS.NS,normal,34.33,24.48,8.24,33.1,34.24,,21.05,Screener industry,63.087885985748215,1.002628504672897,,,Stretched vs peers,False,2026-12-09
-KSHINTL.NS,normal,46.13,24.21,7.63,20.94,50.28,Premium over 100%: check the peer group,20.23,Screener industry,128.02768166089967,1.15325,,,Stretched vs peers,False,2026-12-09
-UYFINCORP.NS,lender,7.77,5.44,1.36,12.9,38.45,,,lenders (P/B per ROE point),-12.211226347499881,,,0.10542635658914729,Fair vs peers,False,2026-12-09
-AUBANK.NS,lender,23.5,17.48,3.47,13.92,17.7,,,lenders (P/B per ROE point),107.57737887755998,,,0.24928160919540232,Stretched vs peers,False,2026-12-09
-MANBA.NS,lender,14.48,8.31,1.57,13.33,29.04,,,lenders (P/B per ROE point),-1.9247808578568337,,,0.1177794448612153,Fair vs peers,False,2026-12-09
-KPEL.NS,normal,6.62,4.58,1.96,42.64,96.3,5-year profit growth of 96% a year comes from a low base: PEG not shown,18.11,Screener industry,-63.445610160132524,,,,Cheap vs peers,False,2026-12-09
-BHARATCOAL.NS,cyclical,232.66,20.0,2.4,17.56,15.99,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-INDGN.NS,normal,36.83,20.64,4.68,18.97,23.02,,25.17,Screener industry,46.32499006754072,1.5999131190269331,,,Rich vs peers,False,2026-12-09
-CNL.NS,normal,25.46,15.9,5.13,20.28,45.31,,19.66,Screener industry,29.501525940996952,0.6365000000000001,,,Rich vs peers,False,2026-12-09
-PGIL.NS,normal,37.28,23.3,8.2,22.48,101.45,5-year profit growth of 101% a year comes from a low base: PEG not shown,20.21,Screener industry,84.46313706086094,,,,Stretched vs peers,False,2026-12-09
-UNOMINDA.NS,cyclical,58.45,29.67,10.51,18.57,42.82,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-ANTELOPUS.NS,cyclical,15.54,9.81,3.76,13.37,92.96,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-IREDA.NS,lender,18.92,15.22,2.64,16.82,40.17,,,lenders (P/B per ROE point),30.697632174125,,,0.15695600475624258,Rich vs peers,False,2026-12-09
-HDBFS.NS,lender,15.97,13.38,2.18,15.74,45.37,,,lenders (P/B per ROE point),15.329802893322043,,,0.13850063532401527,Fair vs peers,False,2026-12-09
-FEDFINA.NS,lender,11.83,11.57,1.62,11.71,40.97,,,lenders (P/B per ROE point),15.198786343368397,,,0.13834329632792486,Fair vs peers,False,2026-12-09
-ESABINDIA.NS,normal,39.31,26.62,15.87,52.27,27.01,,24.33,Screener industry,61.57007809288946,1.455386893743058,,,Stretched vs peers,False,2026-12-09
-MSTCLTD.NS,normal,17.65,6.91,4.71,26.0,14.13,,19.66,Screener industry,-10.223804679552394,1.249115357395612,,,Fair vs peers,False,2026-12-09
-PIDILITIND.NS,normal,60.5,39.75,14.64,23.31,16.69,Premium over 100%: check the peer group,25.18,Screener industry,140.2700555996823,3.6249251048532054,,,Stretched vs peers,False,2026-12-09
-PROSTARM.NS,normal,20.6,14.7,2.36,23.14,34.44,,21.18,Screener industry,-2.738432483474973,0.5981416957026714,,,Fair vs peers,False,2026-12-09
-DOMS.NS,normal,63.57,34.08,10.08,22.56,90.71,5-year profit growth of 91% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,20.08,Screener industry,216.58366533864543,,,,Stretched vs peers,False,2026-12-09
-CAPLIPOINT.NS,normal,22.44,15.51,3.96,22.32,21.36,,32.76,Screener industry,-31.50183150183149,1.050561797752809,,,Cheap vs peers,False,2026-12-09
-ADOR.NS,normal,19.59,12.57,4.1,16.79,42.15,,24.33,Screener industry,-19.48212083847102,0.48975,,,Fair vs peers,False,2026-12-09
-CEIGALL.NS,normal,18.52,11.11,2.87,21.36,21.81,,13.94,Screener industry,32.855093256814925,0.8491517652453003,,,Rich vs peers,False,2026-12-09
-EBGNG.NS,normal,33.29,22.61,6.49,30.65,77.41,5-year profit growth of 77% a year comes from a low base: PEG not shown,18.07,Screener industry,84.2280022136137,,,,Stretched vs peers,False,2026-12-09
-TALBROAUTO.NS,cyclical,20.19,12.17,2.81,15.89,32.97,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-EPIGRAL.NS,normal,13.83,7.48,1.67,18.2,26.46,,24.86,Screener industry,-44.36846339501207,0.5226757369614512,,,Cheap vs peers,False,2026-12-09
-GALAPREC.NS,normal,35.81,22.31,4.63,15.97,72.81,5-year profit growth of 73% a year comes from a low base: PEG not shown,30.5,Screener industry,17.40983606557378,,,,Fair vs peers,False,2026-12-09
-KRYSTAL.NS,normal,11.6,7.9,1.52,14.08,30.38,,15.56,Screener industry,-25.449871465295637,0.3818301514154049,,,Cheap vs peers,False,2026-12-09
-BAJAJHFL.NS,lender,23.73,16.69,2.82,13.28,41.48,,,lenders (P/B per ROE point),76.82383991465768,,,0.21234939759036145,Stretched vs peers,False,2026-12-09
-AIIL.NS,normal,26.12,19.99,2.5,27.0,69.97,5-year profit growth of 70% a year comes from a low base: PEG not shown,17.61,Screener industry,48.32481544576945,,,,Rich vs peers,False,2026-12-09
-LALPATHLAB.NS,normal,56.51,33.12,12.48,22.3,12.33,,35.03,Screener industry,61.31886954039394,4.583130575831306,,,Stretched vs peers,False,2026-12-09
-ROLEXRINGS.NS,cyclical,22.74,15.04,4.35,18.49,15.51,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-SKIPPER.NS,normal,24.65,10.92,3.06,13.72,60.24,5-year profit growth of 60% a year comes from a low base: PEG not shown,29.96,Screener industry,-17.72363150867824,,,,Fair vs peers,False,2026-12-09
-SIRCA.NS,normal,33.02,20.72,4.58,16.09,31.66,"Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,-,,,,,Not valued,False,2026-12-09
-ARSSBL.NS,lender,18.97,10.67,2.2,18.36,58.44,,,lenders (P/B per ROE point),-0.22085270657304923,,,0.11982570806100219,Fair vs peers,False,2026-12-09
-MODISONLTD.NS,normal,9.16,7.17,3.33,18.68,25.85,,21.18,Screener industry,-56.75165250236071,0.3543520309477756,,,Cheap vs peers,False,2026-12-09
-SAMBHV.NS,cyclical,26.33,16.24,4.45,18.1,34.05,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-PANACHE.NS,normal,47.53,30.56,11.21,17.17,45.6,Premium over 100%: check the peer group,20.42,Screener industry,132.76199804113614,1.18825,,,Stretched vs peers,False,2026-12-09
-CUMMINSIND.NS,normal,48.76,34.63,13.63,28.84,30.83,,37.26,Screener industry,30.864197530864203,1.5815763866363932,,,Rich vs peers,False,2026-12-09
-SHAKTIPUMP.NS,normal,27.63,15.55,2.48,27.13,27.81,,36.37,Screener industry,-24.030794610943083,0.9935275080906149,,,Cheap vs peers,False,2026-12-09
-ALLDIGI.NS,normal,12.48,7.03,4.98,27.09,18.25,,22.46,Screener industry,-44.43455031166518,0.6838356164383562,,,Cheap vs peers,False,2026-12-09
-SHANTIGOLD.NS,normal,9.5,7.88,2.1,38.92,75.87,5-year profit growth of 76% a year comes from a low base: PEG not shown,16.87,Screener industry,-43.68701837581506,,,,Cheap vs peers,False,2026-12-09
-CHOICEIN.NS,normal,69.52,35.8,9.23,18.46,66.97,5-year profit growth of 67% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,13.79,Screener industry,404.13343002175486,,,,Stretched vs peers,False,2026-12-09
-AVL.NS,normal,46.93,25.61,8.89,20.65,42.22,,26.82,Screener industry,74.98135719612229,1.17325,,,Stretched vs peers,False,2026-12-09
-LUMAXTECH.NS,cyclical,42.84,20.3,11.29,22.01,43.81,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-JGCHEM.NS,cyclical,22.87,15.73,3.42,13.31,24.17,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-DIFFNKG.NS,normal,27.43,18.56,3.7,13.36,33.65,,24.31,Screener industry,12.834224598930488,0.8151560178306092,,,Fair vs peers,False,2026-12-09
-CRISIL.NS,normal,33.01,21.4,9.04,27.94,15.59,,19.34,Screener industry,70.68252326783866,2.1173829377806284,,,Stretched vs peers,False,2026-12-09
-VENUSPIPES.NS,cyclical,37.68,19.18,4.9,19.59,34.03,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-RAMRAT.NS,normal,33.39,15.33,7.63,17.03,48.98,,21.17,Screener industry,57.72319319792159,0.83475,,,Stretched vs peers,False,2026-12-09
-BHARATSE.NS,cyclical,24.1,11.72,5.12,18.35,56.67,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-RATEGAIN.NS,normal,28.14,14.72,3.62,12.74,54.88,,18.1,Screener industry,55.469613259668506,0.7035,,,Stretched vs peers,False,2026-12-09
-INNOVACAP.NS,normal,32.98,20.48,4.72,14.68,32.48,,32.76,Screener industry,0.6715506715506692,1.0153940886699508,,,Fair vs peers,False,2026-12-09
-PGEL.NS,normal,77.67,35.23,5.35,11.1,75.15,5-year profit growth of 75% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,30.72,Screener industry,152.83203125,,,,Stretched vs peers,False,2026-12-09
-GILLETTE.NS,normal,33.85,22.4,21.53,49.03,23.2,,34.24,Screener industry,-1.139018691588789,1.459051724137931,,,Fair vs peers,False,2026-12-09
-ANTHEM.NS,normal,85.23,53.04,16.45,21.21,17.48,,49.29,Screener industry,72.91539866098601,4.875858123569794,,,Stretched vs peers,False,2026-12-09
-GPTHEALTH.NS,normal,20.88,11.42,3.8,20.56,15.88,,50.64,Screener industry,-58.76777251184835,1.3148614609571787,,,Cheap vs peers,False,2026-12-09
-KSB.NS,normal,44.12,27.27,6.63,17.83,25.25,,36.37,Screener industry,21.308770965081102,1.7473267326732673,,,Rich vs peers,False,2026-12-09
-CARERATING.NS,normal,24.23,16.17,4.69,17.58,13.84,,22.64,Screener industry,7.022968197879864,1.7507225433526012,,,Fair vs peers,False,2026-12-09
-MAYURUNIQ.NS,normal,13.47,8.77,2.47,16.6,17.06,,16.64,Screener industry,-19.05048076923077,0.7895662368112545,,,Fair vs peers,False,2026-12-09
-CAMPUS.NS,normal,36.73,18.5,6.36,16.87,41.07,,36.36,Screener industry,1.0176017601760012,0.9182499999999999,,,Fair vs peers,False,2026-12-09
-ASTRAMICRO.NS,normal,71.22,40.11,11.36,15.12,46.22,,71.41,Screener industry,-0.2660691779862723,1.7805,,,Fair vs peers,False,2026-12-09
-CANFINHOME.NS,lender,9.22,12.27,1.65,18.94,18.94,,,lenders (P/B per ROE point),-27.45729365203332,,,0.08711721224920801,Cheap vs peers,False,2026-12-09
-SPECTRUM.NS,normal,120.53,62.14,12.94,16.55,48.58,"P/E missing, negative or above 100",,-,,,,,Not valued,False,2026-12-09
-CORDSCABLE.NS,normal,11.8,5.62,1.65,8.52,36.83,,20.23,Screener industry,-41.6707859614434,0.3203909856095575,,,Cheap vs peers,False,2026-12-09
-JTLIND.NS,cyclical,26.08,17.61,2.12,10.41,34.5,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-PARACABLES.NS,normal,25.94,13.77,2.03,12.22,81.01,5-year profit growth of 81% a year comes from a low base: PEG not shown,20.23,Screener industry,28.2254078101829,,,,Rich vs peers,False,2026-12-09
-CRIZAC.NS,normal,12.49,8.42,3.9,43.14,60.17,5-year profit growth of 60% a year comes from a low base: PEG not shown,15.53,Screener industry,-19.575016097875075,,,,Fair vs peers,False,2026-12-09
-DAMCAPITAL.NS,normal,29.68,14.27,3.0,39.05,54.93,,16.92,Screener industry,75.41371158392434,0.742,,,Stretched vs peers,False,2026-12-09
-HBLENGINE.NS,normal,36.82,25.7,8.52,33.07,117.77,5-year profit growth of 118% a year comes from a low base: PEG not shown,24.25,Screener industry,51.83505154639177,,,,Stretched vs peers,False,2026-12-09
-TRITURBINE.NS,normal,46.71,30.91,9.66,27.26,25.08,,29.96,Screener industry,55.907877169559406,1.86244019138756,,,Stretched vs peers,False,2026-12-09
-DENTA.NS,normal,12.48,8.35,1.25,20.01,39.11,,16.69,Screener industry,-25.224685440383464,0.3190999744310918,,,Cheap vs peers,False,2026-12-09
-BBTC.NS,normal,7.17,2.63,1.16,18.96,26.74,,41.83,Screener industry,-82.85919196748746,0.2681376215407629,,,Cheap vs peers,False,2026-12-09
-SONATSOFTW.NS,normal,12.79,8.06,3.21,28.54,16.1,,18.1,Screener industry,-29.33701657458565,0.7944099378881986,,,Cheap vs peers,False,2026-12-09
-ARKADE.NS,normal,13.15,12.96,2.23,26.11,53.32,,23.83,Screener industry,-44.817456986991175,0.32875,,,Cheap vs peers,False,2026-12-09
-TATATECH.NS,normal,43.74,25.4,7.42,19.2,20.78,Premium over 100%: check the peer group,21.05,Screener industry,107.79097387173397,2.1049085659287776,,,Stretched vs peers,False,2026-12-09
-EPACKPEB.NS,normal,22.11,11.42,2.67,20.46,58.21,,30.6,Screener industry,-27.745098039215687,0.55275,,,Cheap vs peers,False,2026-12-09
-GRAVITA.NS,cyclical,27.24,20.51,4.1,20.23,43.72,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-09
-POKARNA.NS,normal,16.52,9.98,2.18,17.3,23.3,,31.25,Screener industry,-47.136,0.7090128755364806,,,Cheap vs peers,False,2026-12-09
-WELENT.NS,normal,16.89,10.76,2.83,13.17,24.13,,13.94,Screener industry,21.162123385939747,0.6999585578118526,,,Rich vs peers,False,2026-12-09
-SURAKSHA.NS,normal,38.71,15.04,5.87,15.3,31.85,,34.64,Screener industry,11.74942263279446,1.2153846153846153,,,Fair vs peers,False,2026-12-09
-YATHARTH.NS,normal,54.92,28.59,5.57,12.06,57.07,,50.8,Screener industry,8.110236220472444,1.373,,,Fair vs peers,False,2026-12-09
-KERNEX.NS,normal,8.51,6.2,5.48,26.1,116.2,5-year profit growth of 116% a year comes from a low base: PEG not shown,10.75,Screener industry,-20.837209302325586,,,,Cheap vs peers,False,2026-12-09
-AFFLE.NS,normal,46.92,28.29,5.36,14.17,27.54,Premium over 100%: check the peer group,21.05,Screener industry,122.89786223277908,1.7037037037037037,,,Stretched vs peers,False,2026-12-09
-INDHOTEL.NS,normal,64.14,35.03,9.38,15.34,32.67,Premium over 100%: check the peer group,27.34,Screener industry,134.6013167520117,1.963269054178145,,,Stretched vs peers,False,2026-12-09
-UNIONBANK.NS,lender,7.26,15.81,1.11,16.13,46.86,,,lenders (P/B per ROE point),-42.69686326491788,,,0.06881587104773715,Cheap vs peers,False,2026-12-09
-INDIANB.NS,lender,9.54,17.36,1.46,15.97,30.02,,,lenders (P/B per ROE point),-23.873173829091897,,,0.09142141515341265,Cheap vs peers,False,2026-12-09
-AEROENTER.NS,normal,8.3,4.09,1.49,9.15,49.41,,20.21,Screener industry,-58.93122216724394,0.20750000000000002,,,Cheap vs peers,False,2026-12-09
-KSOLVES.NS,normal,13.5,9.38,11.96,145.93,30.92,,18.06,Screener industry,-25.249169435215947,0.43661060802069857,,,Cheap vs peers,False,2026-12-09
-IEX.NS,normal,19.53,14.25,7.01,39.78,17.82,,50.17,Screener industry,-61.0723539964122,1.095959595959596,,,Cheap vs peers,False,2026-12-09
-MAZDOCK.NS,normal,29.53,19.54,7.01,32.32,33.5,,36.71,Screener industry,-19.55870335058567,0.8814925373134329,,,Fair vs peers,False,2026-12-09
-SHANTIGEAR.NS,normal,62.51,37.11,8.55,22.95,31.95,Premium over 100%: check the peer group,30.6,Screener industry,104.28104575163397,1.9564945226917059,,,Stretched vs peers,False,2026-12-09
-THEJO.NS,normal,35.28,20.07,5.63,18.95,14.09,,30.6,Screener industry,15.294117647058814,2.503903477643719,,,Fair vs peers,False,2026-12-09
-IRIS.NS,normal,34.19,16.48,2.04,62.12,97.28,5-year profit growth of 97% a year comes from a low base: PEG not shown,27.7,Screener industry,23.42960288808664,,,,Rich vs peers,False,2026-12-09
-ABBOTINDIA.NS,normal,33.87,23.45,13.09,34.94,17.49,,32.48,Screener industry,4.279556650246308,1.9365351629502574,,,Fair vs peers,False,2026-12-09
-GANESHHOU.NS,normal,24.28,16.15,2.24,29.49,38.0,,23.83,Screener industry,1.8883759966428881,0.6389473684210527,,,Fair vs peers,False,2026-12-09
-RAJOOENG.NS,normal,22.61,12.44,2.65,20.38,31.69,,30.5,Screener industry,-25.868852459016402,0.7134742821079204,,,Cheap vs peers,False,2026-12-09
-PAGEIND.NS,normal,42.72,27.52,22.3,47.02,18.3,Premium over 100%: check the peer group,20.16,Screener industry,111.90476190476191,2.3344262295081966,,,Stretched vs peers,False,2026-12-09
-GODFRYPHLP.NS,normal,21.65,15.6,4.52,21.52,35.67,,10.86,Screener industry,99.35543278084715,0.6069526212503503,,,Stretched vs peers,False,2026-12-09
-KIRLOSBROS.NS,normal,30.43,19.17,4.86,19.88,19.79,,36.37,Screener industry,-16.332141875171835,1.5376452753916119,,,Fair vs peers,False,2026-12-09
-PGHL.NS,normal,26.62,17.81,14.44,42.61,5.07,,32.76,Screener industry,-18.742368742368733,5.2504930966469425,,,Fair vs peers,False,2026-12-09
-GVPIL.NS,normal,9.64,8.47,5.76,43.62,23.96,,29.96,Screener industry,-67.8237650200267,0.4023372287145242,,,Cheap vs peers,False,2026-12-09
-NEWGEN.NS,normal,16.84,11.03,3.16,21.37,20.77,,18.1,Screener industry,-6.96132596685084,0.810784785748676,,,Fair vs peers,False,2026-12-09
-KRONOX.NS,normal,23.53,14.52,5.2,31.42,23.24,,24.77,Screener industry,-5.006055712555502,1.0124784853700517,,,Fair vs peers,False,2026-12-09
-OFSS.NS,normal,23.7,15.91,10.92,30.33,8.42,,26.36,Screener industry,-10.09104704097117,2.8147268408551067,,,Fair vs peers,False,2026-12-09
-JNKINDIA.NS,normal,24.65,13.43,3.14,15.09,31.5,,30.5,Screener industry,-19.180327868852466,0.7825396825396825,,,Fair vs peers,False,2026-12-09
-ALIVUS.NS,normal,25.24,17.37,4.77,19.13,9.56,,32.76,Screener industry,-22.95482295482295,2.6401673640167362,,,Cheap vs peers,False,2026-12-09
-KIRLPNU.NS,normal,31.12,21.1,6.28,20.32,33.53,,36.37,Screener industry,-14.434973879571068,0.9281240679988071,,,Fair vs peers,False,2026-12-09
-MANYAVAR.NS,normal,28.49,15.55,5.25,22.16,22.65,,26.82,Screener industry,6.226696495152861,1.2578366445916116,,,Fair vs peers,False,2026-12-09
-SKMEGGPROD.NS,normal,10.92,7.41,2.61,25.41,44.75,,8.82,Screener industry,23.809523809523814,0.273,,,Rich vs peers,False,2026-12-09
-ACCELYA.NS,normal,14.51,7.39,5.81,42.39,19.54,,18.06,Screener industry,-19.65669988925802,0.7425793244626407,,,Fair vs peers,False,2026-12-09
-JSWDULUX.NS,normal,33.29,20.64,5.33,26.8,11.51,,32.96,Screener industry,1.0012135922329968,2.892267593397046,,,Fair vs peers,False,2026-12-09
-NATCOPHARM.NS,normal,19.03,16.09,1.49,22.97,28.06,,32.76,Screener industry,-41.91086691086691,0.6781895937277264,,,Cheap vs peers,False,2026-12-09
-NEULANDLAB.NS,normal,58.29,35.45,12.98,19.69,38.52,,32.48,Screener industry,79.46428571428572,1.5132398753894079,,,Stretched vs peers,False,2026-12-09
-CELLO.NS,normal,27.04,16.61,3.01,20.26,17.43,"Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,-,,,,,Not valued,False,2026-12-09
-WAAREEINDO.NS,normal,6.62,3.56,2.54,,101.26,5-year profit growth of 101% a year comes from a low base: PEG not shown,30.01,Screener industry,-77.94068643785404,,,,Cheap vs peers,False,2026-12-09
-THYROCARE.NS,normal,49.36,27.09,15.59,19.52,8.37,,34.64,Screener industry,42.494226327944574,5.897252090800478,,,Rich vs peers,False,2026-12-09
-PGHH.NS,normal,30.06,20.55,26.42,89.37,14.47,,34.24,Screener industry,-12.207943925233655,2.0774015203870073,,,Fair vs peers,False,2026-12-09
+NPST.NS,normal,74.03,42.2,7.7,28.52,106.77,5-year profit growth of 107% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,28.64,Screener industry,158.4846368715084,,,,Stretched vs peers,False,2026-12-10
+BSE.NS,normal,49.66,35.26,19.23,36.1,69.36,"Peers not found in the export: MCX, CAMS; 5-year profit growth of 69% a year comes from a low base: PEG not shown",44.88,your peers (3 valid),10.650623885917998,,,,Fair vs peers,True,2026-12-10
+PRUDENT.NS,normal,45.13,30.13,11.68,31.52,37.45,,40.89,your peers (7 valid),10.369283443384703,1.2050734312416556,,,Fair vs peers,True,2026-12-10
+ARROWGREEN.NS,normal,12.95,8.13,3.4,28.25,49.43,,16.7,Screener industry,-22.455089820359287,0.32375,,,Cheap vs peers,False,2026-12-10
+CGPOWER.NS,normal,88.62,58.14,14.16,30.21,69.51,5-year profit growth of 70% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,30.77,Screener industry,188.00779980500488,,,,Stretched vs peers,False,2026-12-10
+TDPOWERSYS.NS,normal,57.66,38.95,14.22,22.13,43.39,,30.77,Screener industry,87.39031524211893,1.4415,,,Stretched vs peers,False,2026-12-10
+ATLANTAELE.NS,normal,48.89,27.82,10.95,34.2,96.12,5-year profit growth of 96% a year comes from a low base: PEG not shown,29.96,Screener industry,63.18424566088117,,,,Stretched vs peers,False,2026-12-10
+GARUDA.NS,normal,9.37,7.02,2.62,29.27,60.48,5-year profit growth of 60% a year comes from a low base: PEG not shown,13.94,Screener industry,-32.783357245337164,,,,Cheap vs peers,False,2026-12-10
+NETWEB.NS,normal,65.27,41.97,11.42,28.97,90.3,5-year profit growth of 90% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,21.05,Screener industry,210.07125890736341,,,,Stretched vs peers,False,2026-12-10
+POLYCAB.NS,normal,35.5,22.4,8.59,22.79,24.3,,20.18,Screener industry,75.91674925668978,1.4609053497942386,,,Stretched vs peers,False,2026-12-10
+MAHABANK.NS,lender,9.37,17.82,2.03,22.75,65.15,,,lenders (P/B per ROE point),-26.324324324324323,,,0.08923076923076922,Cheap vs peers,False,2026-12-10
+MONARCH.NS,normal,13.81,9.22,2.5,26.11,45.56,,17.08,Screener industry,-19.145199063231843,0.34525,,,Fair vs peers,False,2026-12-10
+SOLARINDS.NS,normal,73.26,45.7,21.63,32.18,44.6,"Peers not found in the export: KELTEC, BDL; Your peer list has too few valid peers in the export; Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,your peers (1 valid),,,,,Not valued,True,2026-12-10
+TIPSMUSIC.NS,normal,45.17,33.24,31.75,84.6,37.28,,59.96,Screener industry,-24.666444296197465,1.2116416309012876,,,Cheap vs peers,False,2026-12-10
+TRAVELFOOD.NS,normal,27.89,16.09,9.25,36.13,53.93,,85.3,Screener industry,-67.30363423212192,0.69725,,,Cheap vs peers,False,2026-12-10
+SRM.NS,normal,7.61,4.45,2.32,30.92,68.04,5-year profit growth of 68% a year comes from a low base: PEG not shown,13.94,Screener industry,-45.40889526542324,,,,Cheap vs peers,False,2026-12-10
+CRAMC.NS,normal,19.96,14.4,5.45,34.27,41.18,,37.01,Screener industry,-46.06863009997297,0.499,,,Cheap vs peers,False,2026-12-10
+JAIBALAJI.NS,cyclical,28.93,13.25,2.35,31.49,30.06,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+GVT&D.NS,normal,72.52,51.09,32.68,42.28,85.62,5-year profit growth of 86% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,30.77,Screener industry,135.68410789730257,,,,Stretched vs peers,False,2026-12-10
+UTLSOLAR.NS,normal,18.61,12.95,6.18,37.06,72.96,5-year profit growth of 73% a year comes from a low base: PEG not shown,21.17,Screener industry,-12.092583845063775,,,,Fair vs peers,False,2026-12-10
+FIEMIND.NS,cyclical,19.37,11.71,4.36,21.29,39.11,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+PREMIERENE.NS,normal,20.87,13.82,7.2,45.3,131.82,5-year profit growth of 132% a year comes from a low base: PEG not shown,21.28,Screener industry,-1.9266917293233043,,,,Fair vs peers,False,2026-12-10
+TINNARUBR.NS,normal,24.57,15.06,4.94,27.94,238.14,5-year profit growth of 238% a year comes from a low base: PEG not shown,16.21,Screener industry,51.57310302282541,,,,Stretched vs peers,False,2026-12-10
+BETA.NS,normal,34.5,17.22,4.09,22.99,28.76,,32.54,Screener industry,6.023355869698843,1.1995827538247565,,,Fair vs peers,False,2026-12-10
+VIVIANA.NS,normal,10.44,7.98,4.87,48.46,119.23,5-year profit growth of 119% a year comes from a low base: PEG not shown,13.94,Screener industry,-25.107604017216644,,,,Cheap vs peers,False,2026-12-10
+GOKULAGRO.NS,normal,12.96,6.81,3.55,26.26,53.33,,15.38,Screener industry,-15.734720416124837,0.324,,,Fair vs peers,False,2026-12-10
+ADVAIT.NS,normal,30.07,17.85,6.56,23.29,61.54,5-year profit growth of 62% a year comes from a low base: PEG not shown,21.17,Screener industry,42.04062352385449,,,,Rich vs peers,False,2026-12-10
+BANCOINDIA.NS,cyclical,19.67,11.92,5.36,29.66,31.73,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+TBOTEK.NS,normal,59.08,29.56,9.66,24.57,90.49,5-year profit growth of 90% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,26.61,Screener industry,122.02179631717401,,,,Stretched vs peers,False,2026-12-10
+EMMVEE.NS,normal,12.63,8.81,4.08,56.18,157.9,5-year profit growth of 158% a year comes from a low base: PEG not shown,21.28,Screener industry,-40.6484962406015,,,,Cheap vs peers,False,2026-12-10
+CHOLAHLDNG.NS,lender,9.25,9.89,1.5,18.62,24.26,,,lenders (P/B per ROE point),-33.48477371033762,,,0.08055853920515574,Cheap vs peers,False,2026-12-10
+STYL.NS,normal,16.14,9.99,2.97,32.92,84.53,5-year profit growth of 85% a year comes from a low base: PEG not shown,28.64,Screener industry,-43.64525139664804,,,,Cheap vs peers,False,2026-12-10
+PREMIERPOL.NS,normal,22.99,15.4,5.03,24.26,30.48,,19.12,Screener industry,20.240585774058562,0.754265091863517,,,Rich vs peers,False,2026-12-10
+MASTERTR.NS,normal,7.6,5.34,1.19,21.07,29.67,,16.92,Screener industry,-55.08274231678487,0.2561509942703067,,,Cheap vs peers,False,2026-12-10
+FCL.NS,normal,38.06,21.47,5.07,18.77,20.62,,24.86,Screener industry,53.09734513274338,1.845780795344326,,,Stretched vs peers,False,2026-12-10
+APLAPOLLO.NS,cyclical,35.39,21.83,8.1,22.29,27.37,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+CPPLUS.NS,normal,80.74,53.02,13.6,25.66,65.83,5-year profit growth of 66% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,31.04,Screener industry,160.11597938144328,,,,Stretched vs peers,False,2026-12-10
+HINDCOPPER.NS,cyclical,25.7,16.85,9.37,22.8,55.16,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+TRENT.NS,normal,89.09,40.34,21.94,28.55,68.68,5-year profit growth of 69% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,27.3,Screener industry,226.33699633699632,,,,Stretched vs peers,False,2026-12-10
+SCHAEFFLER.NS,cyclical,42.04,25.5,9.08,20.03,32.73,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+INGERRAND.NS,normal,43.7,30.56,17.7,42.19,29.53,,36.37,Screener industry,20.153973054715447,1.479850998984084,,,Rich vs peers,False,2026-12-10
+COALINDIA.NS,cyclical,7.08,3.32,1.89,37.89,19.61,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+KFINTECH.NS,normal,44.88,26.53,9.9,23.22,48.28,,39.29,Screener industry,14.227538813947582,1.122,,,Fair vs peers,False,2026-12-10
+KINGFA.NS,normal,36.12,23.03,5.57,20.47,103.41,5-year profit growth of 103% a year comes from a low base: PEG not shown,19.01,Screener industry,90.00526038926877,,,,Stretched vs peers,False,2026-12-10
+VADILALIND.NS,normal,20.65,13.14,4.98,23.87,101.72,5-year profit growth of 102% a year comes from a low base: PEG not shown,31.58,Screener industry,-34.61051298290057,,,,Cheap vs peers,False,2026-12-10
+AUTOAXLES.NS,cyclical,12.96,7.77,2.32,17.49,46.35,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+LLOYDSME.NS,cyclical,18.23,12.66,5.91,37.72,678.57,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+INDOTECH.NS,normal,24.46,16.45,5.94,26.42,71.3,5-year profit growth of 71% a year comes from a low base: PEG not shown,29.96,Screener industry,-18.35781041388518,,,,Fair vs peers,False,2026-12-10
+ECOSMOBLTY.NS,normal,11.34,6.19,2.49,28.44,132.8,5-year profit growth of 133% a year comes from a low base: PEG not shown,26.64,Screener industry,-57.432432432432435,,,,Cheap vs peers,False,2026-12-10
+AJAXENGG.NS,normal,29.39,21.11,4.73,22.81,18.92,"Peers not found in the export: ACE, GUJAPOLLO; Your peer list has too few valid peers in the export; Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,your peers (2 valid),,,,,Not valued,True,2026-12-10
+BLS.NS,normal,12.67,8.43,3.21,32.63,68.24,5-year profit growth of 68% a year comes from a low base: PEG not shown,26.61,Screener industry,-52.38632093198046,,,,Cheap vs peers,False,2026-12-10
+EIHAHOTELS.NS,normal,19.55,12.62,3.01,17.8,43.83,,27.32,Screener industry,-28.440702781844795,0.48875,,,Cheap vs peers,False,2026-12-10
+KROSS.NS,cyclical,26.39,16.91,3.42,16.88,63.5,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+ACUTAAS.NS,normal,71.85,48.36,17.04,18.48,45.77,Premium over 100%: check the peer group,32.48,Screener industry,121.21305418719213,1.79625,,,Stretched vs peers,False,2026-12-10
+STEELCAS.NS,cyclical,40.57,27.07,8.55,25.88,49.15,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+ASKAUTOLTD.NS,cyclical,36.35,20.64,8.41,25.3,24.73,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+MANORAMA.NS,normal,39.25,25.07,8.62,29.7,74.04,5-year profit growth of 74% a year comes from a low base: PEG not shown,20.06,Screener industry,95.66301096709873,,,,Stretched vs peers,False,2026-12-10
+RRKABEL.NS,normal,30.62,18.94,6.85,19.07,30.54,,20.18,Screener industry,51.73439048562933,1.0026195153896529,,,Stretched vs peers,False,2026-12-10
+AEROFLEX.NS,cyclical,68.66,42.64,12.35,16.36,50.35,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+LAXMIINDIA.NS,lender,8.14,8.49,1.02,14.06,36.53,,,lenders (P/B per ROE point),-40.10034216293107,,,0.07254623044096728,Cheap vs peers,False,2026-12-10
+SWARAJENG.NS,normal,19.42,13.18,8.86,41.58,16.55,,36.37,Screener industry,-46.604344239758035,1.173413897280967,,,Cheap vs peers,False,2026-12-10
+KOTHARIPET.NS,normal,9.22,6.28,1.67,24.25,26.43,,10.77,Screener industry,-14.391829155060343,0.3488460083238744,,,Fair vs peers,False,2026-12-10
+PERSISTENT.NS,normal,55.82,34.41,11.61,25.57,35.85,Premium over 100%: check the peer group,18.38,Screener industry,203.69967355821547,1.5570432357043236,,,Stretched vs peers,False,2026-12-10
+SUZLON.NS,normal,21.63,15.23,4.78,38.46,45.17,,30.77,Screener industry,-29.704257393565157,0.54075,,,Cheap vs peers,False,2026-12-10
+IIFLCAPS.NS,normal,16.43,10.42,2.9,24.85,15.96,,17.08,Screener industry,-3.805620608899285,1.0294486215538847,,,Fair vs peers,False,2026-12-10
+UNIVASTU.NS,normal,13.36,9.15,3.86,19.8,19.46,,13.94,Screener industry,-4.160688665710188,0.6865364850976361,,,Fair vs peers,False,2026-12-10
+REFEX.NS,cyclical,9.69,5.57,1.8,19.11,42.66,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+PRICOLLTD.NS,cyclical,26.23,14.79,5.4,19.53,39.54,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+DIXON.NS,normal,52.85,30.4,13.9,27.47,43.44,,30.75,Screener industry,71.869918699187,1.32125,,,Stretched vs peers,False,2026-12-10
+STYLAMIND.NS,normal,31.72,22.48,6.16,21.91,21.38,,27.9,Screener industry,13.691756272401445,1.4836295603367633,,,Fair vs peers,False,2026-12-10
+SILVERTUC.NS,normal,33.49,20.5,8.29,19.64,106.24,5-year profit growth of 106% a year comes from a low base: PEG not shown,18.06,Screener industry,85.43743078626802,,,,Stretched vs peers,False,2026-12-10
+NDRAUTO.NS,cyclical,24.77,15.28,4.53,18.25,48.94,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+TATACAP.NS,lender,24.33,15.66,3.02,13.25,34.06,,,lenders (P/B per ROE point),88.19173890872005,,,0.22792452830188678,Stretched vs peers,False,2026-12-10
+JSLL.NS,normal,18.69,11.08,7.75,49.35,84.53,5-year profit growth of 85% a year comes from a low base: PEG not shown,,-,,,,,Not valued,False,2026-12-10
+ANANDRATHI.NS,normal,86.19,60.77,29.83,42.24,54.69,,45.69,Screener industry,88.64084044648719,2.15475,,,Stretched vs peers,False,2026-12-10
+AJANTPHARM.NS,normal,32.78,22.01,8.56,25.21,11.62,Peers not found in the export: GLENMARK,32.0,your peers (7 valid),2.4375000000000036,2.8209982788296046,,,Fair vs peers,True,2026-12-10
+BLUEJET.NS,normal,34.1,22.7,4.23,23.81,11.71,,32.76,Screener industry,4.090354090354098,2.9120409906063194,,,Fair vs peers,False,2026-12-10
+HEXT.NS,normal,19.34,11.63,4.43,23.72,18.49,,18.38,Screener industry,5.223068552774768,1.0459707950243375,,,Fair vs peers,False,2026-12-10
+DLINKINDIA.NS,normal,13.07,9.06,3.1,19.92,23.39,,18.07,Screener industry,-27.67017155506364,0.5587858058999573,,,Cheap vs peers,False,2026-12-10
+DYCL.NS,normal,17.47,10.88,3.26,20.23,53.19,,20.23,Screener industry,-13.643104300543751,0.43674999999999997,,,Fair vs peers,False,2026-12-10
+AGIIL.NS,normal,38.15,28.13,7.48,25.49,41.17,,23.83,Screener industry,60.09232060428032,0.95375,,,Stretched vs peers,False,2026-12-10
+ICEMAKE.NS,normal,97.47,29.09,3.9,18.36,27.56,Premium over 100%: check the peer group,30.5,Screener industry,219.57377049180326,3.5366473149492017,,,Stretched vs peers,False,2026-12-10
+HSCL.NS,normal,32.61,21.98,5.41,16.71,73.67,5-year profit growth of 74% a year comes from a low base: PEG not shown,35.78,Screener industry,-8.85969815539408,,,,Fair vs peers,False,2026-12-10
+JSFB.NS,lender,9.37,13.22,0.91,14.0,28.81,,,lenders (P/B per ROE point),-46.331081081081074,,,0.065,Cheap vs peers,False,2026-12-10
+NAM-INDIA.NS,normal,39.25,29.24,13.91,31.94,17.59,,37.39,Screener industry,4.974592136935008,2.231381466742467,,,Fair vs peers,False,2026-12-10
+MPSLTD.NS,normal,18.95,12.0,5.12,28.7,22.58,Premium over 100%: check the peer group,8.54,Screener industry,121.8969555035129,0.8392382639503986,,,Stretched vs peers,False,2026-12-10
+JARO.NS,normal,14.9,9.81,2.25,26.86,71.51,5-year profit growth of 72% a year comes from a low base: PEG not shown,16.75,Screener industry,-11.044776119402988,,,,Fair vs peers,False,2026-12-10
+KAMDHENU.NS,cyclical,11.6,8.09,2.42,22.77,28.73,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+BALUFORGE.NS,cyclical,21.81,17.15,3.49,22.23,102.41,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+POWERINDIA.NS,normal,107.94,72.66,23.35,17.98,53.68,"P/E missing, negative or above 100",,-,,,,,Not valued,False,2026-12-10
+KMEW.NS,cyclical,65.37,48.1,11.12,21.6,64.48,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+TIMKEN.NS,normal,53.37,32.55,7.29,15.91,22.7,"Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,-,,,,,Not valued,False,2026-12-10
+SATIN.NS,lender,5.24,6.19,0.88,13.28,91.27,,,lenders (P/B per ROE point),-45.28655161185281,,,0.06626506024096386,Cheap vs peers,False,2026-12-10
+CGCL.NS,lender,17.04,12.41,2.83,12.62,39.93,,,lenders (P/B per ROE point),85.15548036150258,,,0.22424722662440572,Stretched vs peers,False,2026-12-10
+SHILCTECH.NS,normal,28.06,20.04,6.6,46.07,95.57,5-year profit growth of 96% a year comes from a low base: PEG not shown,21.17,Screener industry,32.546055739253646,,,,Rich vs peers,False,2026-12-10
+HINDZINC.NS,cyclical,10.88,7.08,7.51,68.75,12.13,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+INDRAMEDCO.NS,normal,16.98,9.94,4.01,28.7,132.01,5-year profit growth of 132% a year comes from a low base: PEG not shown,50.8,Screener industry,-66.5748031496063,,,,Cheap vs peers,False,2026-12-10
+EIEL.NS,normal,16.69,9.72,2.21,23.99,85.04,5-year profit growth of 85% a year comes from a low base: PEG not shown,16.69,Screener industry,0.0,,,,Fair vs peers,False,2026-12-10
+ADVANCE.NS,cyclical,16.99,10.52,2.21,24.03,31.27,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+PRECWIRE.NS,normal,37.93,21.73,7.07,18.63,31.38,Premium over 100%: check the peer group,14.17,Screener industry,167.67819336626678,1.208731676226896,,,Stretched vs peers,False,2026-12-10
+SMLMAH.NS,normal,61.27,33.82,13.65,38.16,26.15,Premium over 100%: check the peer group,24.18,Screener industry,153.39123242349052,2.3430210325047804,,,Stretched vs peers,False,2026-12-10
+RADHIKAJWE.NS,normal,8.08,6.17,1.53,20.61,27.02,,16.87,Screener industry,-52.104327208061655,0.2990377498149519,,,Cheap vs peers,False,2026-12-10
+SHRIPISTON.NS,cyclical,32.83,17.74,4.73,23.04,45.08,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+MAPMYINDIA.NS,normal,29.27,17.89,4.67,16.91,20.02,,27.62,Screener industry,5.973931933381604,1.462037962037962,,,Fair vs peers,False,2026-12-10
+JASH.NS,normal,37.36,23.79,6.17,19.82,20.09,,30.6,Screener industry,22.091503267973845,1.8596316575410652,,,Rich vs peers,False,2026-12-10
+HAPPYFORGE.NS,cyclical,47.55,29.61,7.31,16.13,28.18,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+MODIS.NS,normal,24.95,18.96,5.13,18.47,138.22,5-year profit growth of 138% a year comes from a low base: PEG not shown,23.84,Screener industry,4.656040268456363,,,,Fair vs peers,False,2026-12-10
+MASFIN.NS,lender,11.02,10.05,1.43,14.1,21.02,,,lenders (P/B per ROE point),-16.26126126126126,,,0.10141843971631205,Fair vs peers,False,2026-12-10
+GLAXO.NS,normal,40.34,28.09,24.27,43.48,15.12,,32.48,Screener industry,24.19950738916259,2.667989417989418,,,Rich vs peers,False,2026-12-10
+ECLERX.NS,normal,19.64,11.58,4.88,25.69,21.2,,22.42,Screener industry,-12.399643175735953,0.9264150943396227,,,Fair vs peers,False,2026-12-10
+IKS.NS,normal,34.33,24.48,8.24,33.1,34.24,,21.05,Screener industry,63.087885985748215,1.002628504672897,,,Stretched vs peers,False,2026-12-10
+KSHINTL.NS,normal,46.13,24.21,7.63,20.94,50.28,Premium over 100%: check the peer group,20.23,Screener industry,128.02768166089967,1.15325,,,Stretched vs peers,False,2026-12-10
+UYFINCORP.NS,lender,7.77,5.44,1.36,12.9,38.45,,,lenders (P/B per ROE point),-12.952021789231082,,,0.10542635658914729,Fair vs peers,False,2026-12-10
+AUBANK.NS,lender,23.5,17.48,3.47,13.92,17.7,,,lenders (P/B per ROE point),105.82576110593354,,,0.24928160919540232,Stretched vs peers,False,2026-12-10
+MANBA.NS,lender,14.48,8.31,1.57,13.33,29.04,,,lenders (P/B per ROE point),-2.7523772835100546,,,0.1177794448612153,Fair vs peers,False,2026-12-10
+KPEL.NS,normal,6.62,4.58,1.96,42.64,96.3,5-year profit growth of 96% a year comes from a low base: PEG not shown,18.11,Screener industry,-63.445610160132524,,,,Cheap vs peers,False,2026-12-10
+BHARATCOAL.NS,cyclical,232.66,20.0,2.4,17.56,15.99,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+INDGN.NS,normal,36.83,20.64,4.68,18.97,23.02,,25.17,Screener industry,46.32499006754072,1.5999131190269331,,,Rich vs peers,False,2026-12-10
+CNL.NS,normal,25.46,15.9,5.13,20.28,45.31,,19.66,Screener industry,29.501525940996952,0.6365000000000001,,,Rich vs peers,False,2026-12-10
+PGIL.NS,normal,37.28,23.3,8.2,22.48,101.45,5-year profit growth of 101% a year comes from a low base: PEG not shown,20.21,Screener industry,84.46313706086094,,,,Stretched vs peers,False,2026-12-10
+UNOMINDA.NS,cyclical,58.45,29.67,10.51,18.57,42.82,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+ANTELOPUS.NS,cyclical,15.54,9.81,3.76,13.37,92.96,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+IREDA.NS,lender,18.92,15.22,2.64,16.82,40.17,,,lenders (P/B per ROE point),29.594755278465158,,,0.15695600475624258,Rich vs peers,False,2026-12-10
+HDBFS.NS,lender,15.97,13.38,2.18,15.74,45.37,,,lenders (P/B per ROE point),14.356605652666676,,,0.13850063532401527,Fair vs peers,False,2026-12-10
+FEDFINA.NS,lender,11.83,11.57,1.62,11.71,40.97,,,lenders (P/B per ROE point),14.226694670759588,,,0.13834329632792486,Fair vs peers,False,2026-12-10
+ESABINDIA.NS,normal,39.31,26.62,15.87,52.27,27.01,,24.33,Screener industry,61.57007809288946,1.455386893743058,,,Stretched vs peers,False,2026-12-10
+HYUNDAI.NS,normal,38.19,19.8,8.48,36.44,23.59,,36.05,Screener industry,5.9361997226074825,1.618906316235693,,,Fair vs peers,False,2026-12-10
+MSTCLTD.NS,normal,17.65,6.91,4.71,26.0,14.13,,19.66,Screener industry,-10.223804679552394,1.249115357395612,,,Fair vs peers,False,2026-12-10
+PIDILITIND.NS,normal,60.5,39.75,14.64,23.31,16.69,Premium over 100%: check the peer group,25.18,Screener industry,140.2700555996823,3.6249251048532054,,,Stretched vs peers,False,2026-12-10
+PROSTARM.NS,normal,20.6,14.7,2.36,23.14,34.44,,21.18,Screener industry,-2.738432483474973,0.5981416957026714,,,Fair vs peers,False,2026-12-10
+DOMS.NS,normal,63.57,34.08,10.08,22.56,90.71,5-year profit growth of 91% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,20.08,Screener industry,216.58366533864543,,,,Stretched vs peers,False,2026-12-10
+CAPLIPOINT.NS,normal,22.44,15.51,3.96,22.32,21.36,,32.76,Screener industry,-31.50183150183149,1.050561797752809,,,Cheap vs peers,False,2026-12-10
+ADOR.NS,normal,19.59,12.57,4.1,16.79,42.15,,24.33,Screener industry,-19.48212083847102,0.48975,,,Fair vs peers,False,2026-12-10
+CEIGALL.NS,normal,18.52,11.11,2.87,21.36,21.81,,13.94,Screener industry,32.855093256814925,0.8491517652453003,,,Rich vs peers,False,2026-12-10
+EBGNG.NS,normal,33.29,22.61,6.49,30.65,77.41,5-year profit growth of 77% a year comes from a low base: PEG not shown,18.07,Screener industry,84.2280022136137,,,,Stretched vs peers,False,2026-12-10
+TALBROAUTO.NS,cyclical,20.19,12.17,2.81,15.89,32.97,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+EPIGRAL.NS,normal,13.83,7.48,1.67,18.2,26.46,,24.86,Screener industry,-44.36846339501207,0.5226757369614512,,,Cheap vs peers,False,2026-12-10
+GALAPREC.NS,normal,35.81,22.31,4.63,15.97,72.81,5-year profit growth of 73% a year comes from a low base: PEG not shown,30.5,Screener industry,17.40983606557378,,,,Fair vs peers,False,2026-12-10
+KRYSTAL.NS,normal,11.6,7.9,1.52,14.08,30.38,,15.56,Screener industry,-25.449871465295637,0.3818301514154049,,,Cheap vs peers,False,2026-12-10
+BAJAJHFL.NS,lender,23.73,16.69,2.82,13.28,41.48,,,lenders (P/B per ROE point),75.3317323347444,,,0.21234939759036145,Stretched vs peers,False,2026-12-10
+AIIL.NS,normal,26.12,19.99,2.5,27.0,69.97,5-year profit growth of 70% a year comes from a low base: PEG not shown,17.61,Screener industry,48.32481544576945,,,,Rich vs peers,False,2026-12-10
+LALPATHLAB.NS,normal,56.51,33.12,12.48,22.3,12.33,,35.03,Screener industry,61.31886954039394,4.583130575831306,,,Stretched vs peers,False,2026-12-10
+ROLEXRINGS.NS,cyclical,22.74,15.04,4.35,18.49,15.51,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+SKIPPER.NS,normal,24.65,10.92,3.06,13.72,60.24,5-year profit growth of 60% a year comes from a low base: PEG not shown,29.96,Screener industry,-17.72363150867824,,,,Fair vs peers,False,2026-12-10
+SIRCA.NS,normal,33.02,20.72,4.58,16.09,31.66,"Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,-,,,,,Not valued,False,2026-12-10
+ARSSBL.NS,lender,18.97,10.67,2.2,18.36,58.44,,,lenders (P/B per ROE point),-1.0628275334157555,,,0.11982570806100219,Fair vs peers,False,2026-12-10
+MODISONLTD.NS,normal,9.16,7.17,3.33,18.68,25.85,,21.18,Screener industry,-56.75165250236071,0.3543520309477756,,,Cheap vs peers,False,2026-12-10
+SAMBHV.NS,cyclical,26.33,16.24,4.45,18.1,34.05,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+PANACHE.NS,normal,47.53,30.56,11.21,17.17,45.6,Premium over 100%: check the peer group,20.42,Screener industry,132.76199804113614,1.18825,,,Stretched vs peers,False,2026-12-10
+CUMMINSIND.NS,normal,48.76,34.63,13.63,28.84,30.83,,37.26,Screener industry,30.864197530864203,1.5815763866363932,,,Rich vs peers,False,2026-12-10
+SHAKTIPUMP.NS,normal,27.63,15.55,2.48,27.13,27.81,,36.37,Screener industry,-24.030794610943083,0.9935275080906149,,,Cheap vs peers,False,2026-12-10
+ALLDIGI.NS,normal,12.48,7.03,4.98,27.09,18.25,,22.46,Screener industry,-44.43455031166518,0.6838356164383562,,,Cheap vs peers,False,2026-12-10
+SHANTIGOLD.NS,normal,9.5,7.88,2.1,38.92,75.87,5-year profit growth of 76% a year comes from a low base: PEG not shown,16.87,Screener industry,-43.68701837581506,,,,Cheap vs peers,False,2026-12-10
+CHOICEIN.NS,normal,69.52,35.8,9.23,18.46,66.97,5-year profit growth of 67% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,13.79,Screener industry,404.13343002175486,,,,Stretched vs peers,False,2026-12-10
+AVL.NS,normal,46.93,25.61,8.89,20.65,42.22,,26.82,Screener industry,74.98135719612229,1.17325,,,Stretched vs peers,False,2026-12-10
+LUMAXTECH.NS,cyclical,42.84,20.3,11.29,22.01,43.81,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+JGCHEM.NS,cyclical,22.87,15.73,3.42,13.31,24.17,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+DIFFNKG.NS,normal,27.43,18.56,3.7,13.36,33.65,,24.31,Screener industry,12.834224598930488,0.8151560178306092,,,Fair vs peers,False,2026-12-10
+CRISIL.NS,normal,33.01,21.4,9.04,27.94,15.59,,19.34,Screener industry,70.68252326783866,2.1173829377806284,,,Stretched vs peers,False,2026-12-10
+KPITTECH.NS,normal,25.03,11.74,3.91,27.3,36.77,,18.1,Screener industry,38.28729281767955,0.6807179766113679,,,Rich vs peers,False,2026-12-10
+VENUSPIPES.NS,cyclical,37.68,19.18,4.9,19.59,34.03,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+RAMRAT.NS,normal,33.39,15.33,7.63,17.03,48.98,,21.17,Screener industry,57.72319319792159,0.83475,,,Stretched vs peers,False,2026-12-10
+GRWRHITECH.NS,normal,42.91,28.98,6.32,13.08,22.03,Premium over 100%: check the peer group,19.38,Screener industry,121.41382868937049,1.9477984566500224,,,Stretched vs peers,False,2026-12-10
+BHARATSE.NS,cyclical,24.1,11.72,5.12,18.35,56.67,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+RATEGAIN.NS,normal,28.14,14.72,3.62,12.74,54.88,,18.1,Screener industry,55.469613259668506,0.7035,,,Stretched vs peers,False,2026-12-10
+INNOVACAP.NS,normal,32.98,20.48,4.72,14.68,32.48,,32.76,Screener industry,0.6715506715506692,1.0153940886699508,,,Fair vs peers,False,2026-12-10
+PGEL.NS,normal,77.67,35.23,5.35,11.1,75.15,5-year profit growth of 75% a year comes from a low base: PEG not shown; Premium over 100%: check the peer group,30.72,Screener industry,152.83203125,,,,Stretched vs peers,False,2026-12-10
+GILLETTE.NS,normal,33.85,22.4,21.53,49.03,23.2,,34.24,Screener industry,-1.139018691588789,1.459051724137931,,,Fair vs peers,False,2026-12-10
+ANTHEM.NS,normal,85.23,53.04,16.45,21.21,17.48,,49.29,Screener industry,72.91539866098601,4.875858123569794,,,Stretched vs peers,False,2026-12-10
+GPTHEALTH.NS,normal,20.88,11.42,3.8,20.56,15.88,,50.64,Screener industry,-58.76777251184835,1.3148614609571787,,,Cheap vs peers,False,2026-12-10
+KSB.NS,normal,44.12,27.27,6.63,17.83,25.25,,36.37,Screener industry,21.308770965081102,1.7473267326732673,,,Rich vs peers,False,2026-12-10
+CARERATING.NS,normal,24.23,16.17,4.69,17.58,13.84,,22.64,Screener industry,7.022968197879864,1.7507225433526012,,,Fair vs peers,False,2026-12-10
+MAYURUNIQ.NS,normal,13.47,8.77,2.47,16.6,17.06,,16.64,Screener industry,-19.05048076923077,0.7895662368112545,,,Fair vs peers,False,2026-12-10
+CAMPUS.NS,normal,36.73,18.5,6.36,16.87,41.07,,36.36,Screener industry,1.0176017601760012,0.9182499999999999,,,Fair vs peers,False,2026-12-10
+ASTRAMICRO.NS,normal,71.22,40.11,11.36,15.12,46.22,,71.41,Screener industry,-0.2660691779862723,1.7805,,,Fair vs peers,False,2026-12-10
+CANFINHOME.NS,lender,9.22,12.27,1.65,18.94,18.94,,,lenders (P/B per ROE point),-28.069436913153922,,,0.08711721224920801,Cheap vs peers,False,2026-12-10
+CORDSCABLE.NS,normal,11.8,5.62,1.65,8.52,36.83,,20.23,Screener industry,-41.6707859614434,0.3203909856095575,,,Cheap vs peers,False,2026-12-10
+JTLIND.NS,cyclical,26.08,17.61,2.12,10.41,34.5,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+PARACABLES.NS,normal,25.94,13.77,2.03,12.22,81.01,5-year profit growth of 81% a year comes from a low base: PEG not shown,20.23,Screener industry,28.2254078101829,,,,Rich vs peers,False,2026-12-10
+CRIZAC.NS,normal,12.49,8.42,3.9,43.14,60.17,5-year profit growth of 60% a year comes from a low base: PEG not shown,15.53,Screener industry,-19.575016097875075,,,,Fair vs peers,False,2026-12-10
+DAMCAPITAL.NS,normal,29.68,14.27,3.0,39.05,54.93,,16.92,Screener industry,75.41371158392434,0.742,,,Stretched vs peers,False,2026-12-10
+HBLENGINE.NS,normal,36.82,25.7,8.52,33.07,117.77,5-year profit growth of 118% a year comes from a low base: PEG not shown,24.25,Screener industry,51.83505154639177,,,,Stretched vs peers,False,2026-12-10
+TRITURBINE.NS,normal,46.71,30.91,9.66,27.26,25.08,,29.96,Screener industry,55.907877169559406,1.86244019138756,,,Stretched vs peers,False,2026-12-10
+DENTA.NS,normal,12.48,8.35,1.25,20.01,39.11,,16.69,Screener industry,-25.224685440383464,0.3190999744310918,,,Cheap vs peers,False,2026-12-10
+BBTC.NS,normal,7.17,2.63,1.16,18.96,26.74,,41.83,Screener industry,-82.85919196748746,0.2681376215407629,,,Cheap vs peers,False,2026-12-10
+SONATSOFTW.NS,normal,12.79,8.06,3.21,28.54,16.1,,18.1,Screener industry,-29.33701657458565,0.7944099378881986,,,Cheap vs peers,False,2026-12-10
+ARKADE.NS,normal,13.15,12.96,2.23,26.11,53.32,,23.83,Screener industry,-44.817456986991175,0.32875,,,Cheap vs peers,False,2026-12-10
+TATATECH.NS,normal,43.74,25.4,7.42,19.2,20.78,Premium over 100%: check the peer group,21.05,Screener industry,107.79097387173397,2.1049085659287776,,,Stretched vs peers,False,2026-12-10
+EPACKPEB.NS,normal,22.11,11.42,2.67,20.46,58.21,,30.6,Screener industry,-27.745098039215687,0.55275,,,Cheap vs peers,False,2026-12-10
+GRAVITA.NS,cyclical,27.24,20.51,4.1,20.23,43.72,"Cyclical: P/E unreliable, judge on EV/EBITDA and P/B across the cycle",,-,,,,,Cyclical (not tagged),False,2026-12-10
+POKARNA.NS,normal,16.52,9.98,2.18,17.3,23.3,,31.25,Screener industry,-47.136,0.7090128755364806,,,Cheap vs peers,False,2026-12-10
+WELENT.NS,normal,16.89,10.76,2.83,13.17,24.13,,13.94,Screener industry,21.162123385939747,0.6999585578118526,,,Rich vs peers,False,2026-12-10
+SURAKSHA.NS,normal,38.71,15.04,5.87,15.3,31.85,,34.64,Screener industry,11.74942263279446,1.2153846153846153,,,Fair vs peers,False,2026-12-10
+YATHARTH.NS,normal,54.92,28.59,5.57,12.06,57.07,,50.8,Screener industry,8.110236220472444,1.373,,,Fair vs peers,False,2026-12-10
+KERNEX.NS,normal,8.51,6.2,5.48,26.1,116.2,5-year profit growth of 116% a year comes from a low base: PEG not shown,10.75,Screener industry,-20.837209302325586,,,,Cheap vs peers,False,2026-12-10
+AFFLE.NS,normal,46.92,28.29,5.36,14.17,27.54,Premium over 100%: check the peer group,21.05,Screener industry,122.89786223277908,1.7037037037037037,,,Stretched vs peers,False,2026-12-10
+INDHOTEL.NS,normal,64.14,35.03,9.38,15.34,32.67,Premium over 100%: check the peer group,27.34,Screener industry,134.6013167520117,1.963269054178145,,,Stretched vs peers,False,2026-12-10
+UNIONBANK.NS,lender,7.26,15.81,1.11,16.13,46.86,,,lenders (P/B per ROE point),-43.18040917544946,,,0.06881587104773715,Cheap vs peers,False,2026-12-10
+INDIANB.NS,lender,9.54,17.36,1.46,15.97,30.02,,,lenders (P/B per ROE point),-24.515561271979546,,,0.09142141515341265,Cheap vs peers,False,2026-12-10
+AEROENTER.NS,normal,8.3,4.09,1.49,9.15,49.41,,20.21,Screener industry,-58.93122216724394,0.20750000000000002,,,Cheap vs peers,False,2026-12-10
+KSOLVES.NS,normal,13.5,9.38,11.96,145.93,30.92,,18.06,Screener industry,-25.249169435215947,0.43661060802069857,,,Cheap vs peers,False,2026-12-10
+IEX.NS,normal,19.53,14.25,7.01,39.78,17.82,,50.17,Screener industry,-61.0723539964122,1.095959595959596,,,Cheap vs peers,False,2026-12-10
+MAZDOCK.NS,normal,29.53,19.54,7.01,32.32,33.5,,36.71,Screener industry,-19.55870335058567,0.8814925373134329,,,Fair vs peers,False,2026-12-10
+ABBOTINDIA.NS,normal,33.87,23.45,13.09,34.94,17.49,,32.48,Screener industry,4.279556650246308,1.9365351629502574,,,Fair vs peers,False,2026-12-10
+GANESHHOU.NS,normal,24.28,16.15,2.24,29.49,38.0,,23.83,Screener industry,1.8883759966428881,0.6389473684210527,,,Fair vs peers,False,2026-12-10
+RAJOOENG.NS,normal,22.61,12.44,2.65,20.38,31.69,,30.5,Screener industry,-25.868852459016402,0.7134742821079204,,,Cheap vs peers,False,2026-12-10
+PAGEIND.NS,normal,42.72,27.52,22.3,47.02,18.3,Premium over 100%: check the peer group,20.16,Screener industry,111.90476190476191,2.3344262295081966,,,Stretched vs peers,False,2026-12-10
+GODFRYPHLP.NS,normal,21.65,15.6,4.52,21.52,35.67,,10.86,Screener industry,99.35543278084715,0.6069526212503503,,,Stretched vs peers,False,2026-12-10
+KIRLOSBROS.NS,normal,30.43,19.17,4.86,19.88,19.79,,36.37,Screener industry,-16.332141875171835,1.5376452753916119,,,Fair vs peers,False,2026-12-10
+PGHL.NS,normal,26.62,17.81,14.44,42.61,5.07,,32.76,Screener industry,-18.742368742368733,5.2504930966469425,,,Fair vs peers,False,2026-12-10
+DPABHUSHAN.NS,normal,18.52,13.7,5.66,36.81,50.51,,16.74,Screener industry,10.63321385902032,0.46299999999999997,,,Fair vs peers,False,2026-12-10
+GVPIL.NS,normal,9.64,8.47,5.76,43.62,23.96,,29.96,Screener industry,-67.8237650200267,0.4023372287145242,,,Cheap vs peers,False,2026-12-10
+NEWGEN.NS,normal,16.84,11.03,3.16,21.37,20.77,,18.1,Screener industry,-6.96132596685084,0.810784785748676,,,Fair vs peers,False,2026-12-10
+KRONOX.NS,normal,23.53,14.52,5.2,31.42,23.24,,24.77,Screener industry,-5.006055712555502,1.0124784853700517,,,Fair vs peers,False,2026-12-10
+OFSS.NS,normal,23.7,15.91,10.92,30.33,8.42,,26.36,Screener industry,-10.09104704097117,2.8147268408551067,,,Fair vs peers,False,2026-12-10
+JNKINDIA.NS,normal,24.65,13.43,3.14,15.09,31.5,,30.5,Screener industry,-19.180327868852466,0.7825396825396825,,,Fair vs peers,False,2026-12-10
+ALIVUS.NS,normal,25.24,17.37,4.77,19.13,9.56,,32.76,Screener industry,-22.95482295482295,2.6401673640167362,,,Cheap vs peers,False,2026-12-10
+MANYAVAR.NS,normal,28.49,15.55,5.25,22.16,22.65,,26.82,Screener industry,6.226696495152861,1.2578366445916116,,,Fair vs peers,False,2026-12-10
+ACCELYA.NS,normal,14.51,7.39,5.81,42.39,19.54,,18.06,Screener industry,-19.65669988925802,0.7425793244626407,,,Fair vs peers,False,2026-12-10
+JSWDULUX.NS,normal,33.29,20.64,5.33,26.8,11.51,,32.96,Screener industry,1.0012135922329968,2.892267593397046,,,Fair vs peers,False,2026-12-10
+NATCOPHARM.NS,normal,19.03,16.09,1.49,22.97,28.06,,32.76,Screener industry,-41.91086691086691,0.6781895937277264,,,Cheap vs peers,False,2026-12-10
+NEULANDLAB.NS,normal,58.29,35.45,12.98,19.69,38.52,,32.48,Screener industry,79.46428571428572,1.5132398753894079,,,Stretched vs peers,False,2026-12-10
+CELLO.NS,normal,27.04,16.61,3.01,20.26,17.43,"Screener's industry P/E is essentially this stock's own (its group is just or mostly this company): no real comparison, add a peers.csv entry",,-,,,,,Not valued,False,2026-12-10
+WAAREEINDO.NS,normal,6.62,3.56,2.54,,101.26,5-year profit growth of 101% a year comes from a low base: PEG not shown,30.01,Screener industry,-77.94068643785404,,,,Cheap vs peers,False,2026-12-10
+THYROCARE.NS,normal,49.36,27.09,15.59,19.52,8.37,,34.64,Screener industry,42.494226327944574,5.897252090800478,,,Rich vs peers,False,2026-12-10
+PGHH.NS,normal,30.06,20.55,26.42,89.37,14.47,,34.24,Screener industry,-12.207943925233655,2.0774015203870073,,,Fair vs peers,False,2026-12-10
