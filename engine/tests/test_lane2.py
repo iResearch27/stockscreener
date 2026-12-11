@@ -331,3 +331,77 @@ def test_email_page_and_cli(tmp_path, monkeypatch):
         sys.modules["yfinance"] = sys.modules.get("yfinance") or types.ModuleType("yfinance")
     assert email_lane2.main(["--results", str(tmp_path)]) == 0
     assert (tmp_path / "lane2_email.html").read_text(encoding="utf-8").startswith("<html>")
+
+
+# ---------- regressions found on the first real run ----------
+def test_email_from_csv_roundtrip_has_no_nan_text(tmp_path):
+    """The first real email showed 'nan' flags, '1.0' ranks and an empty 'Waiting for' for stocks with momentum: all from reading the CSV back."""
+    from engine import email_lane2
+    fv, prices = build_universe(150)
+    out, summary = lane2.run_lane2(fv, prices, now=NOW)
+    out.to_csv(tmp_path / "lane2.csv", index=False)
+    back = pd.read_csv(tmp_path / "lane2.csv", keep_default_na=False, na_values=[""])
+    page = email_lane2.build_html(back, summary)
+    assert ">nan<" not in page and "nan</td>" not in page and "nan " not in page.replace("nan(", "")
+    assert ">1.0<" not in page and "<td style=" in page
+    g3 = back[(back["group"] == 3) & (back["momentum"] != "None")]
+    assert len(g3) > 0
+    for _, r in g3.head(5).iterrows():
+        assert str(r["reason"]) in page.replace("&amp;", "&").replace("&#x27;", "'")      # the failing rule is shown, not a blank
+
+
+def test_fundamentals_both_layouts(tmp_path):
+    from engine.run_lane2 import load_fundamentals
+    raw = pd.DataFrame({"ticker": ["TCS", "LUPIN.NS"], "sector": ["IT", "Pharma"], "score": [91, 93], "grade": ["A+", "A+"],
+                        "earn": ["Strong", "EPS +20%*"], "tag": ["Fair vs peers", "Cheap vs peers"], "premium": [-3.4, -51.0], "tier": ["1 Core", ""]})
+    raw.to_csv(tmp_path / "shortlist.csv", index=False)
+    f = load_fundamentals(str(tmp_path))
+    assert f.loc["TCS", "quality_grade"] == "A+" and f.loc["TCS", "earnings"] == "Strong" and f.loc["LUPIN", "premium_vs_peers"] == "-51%"
+    (tmp_path / "shortlist.csv").unlink()
+    emailed = pd.DataFrame({"Ticker": ["INFY"], "Quality grade": ["A"], "Quality score": ["88"], "Earnings result": ["Good"],
+                            "Valuation tag": ["Fair vs peers"], "Premium vs peers": ["-17%"]})
+    emailed.to_csv(tmp_path / "shortlist.csv", index=False)
+    f = load_fundamentals(str(tmp_path))
+    assert f.loc["INFY", "quality_grade"] == "A" and f.loc["INFY", "premium_vs_peers"] == "-17%"
+
+
+def test_fv_check_flag():
+    assert "FV_CHECK" in flags(ratio=3.0) and "FV_CHECK" in flags(ratio=0.33) and "FV_CHECK" in flags(ratio=91.0)
+    assert "FV_CHECK" not in flags(ratio=2.9) and "FV_CHECK" not in flags(ratio=0.34)
+
+
+def test_fair_value_dates_and_diagnostics():
+    df = pd.DataFrame({"Stock Symbol": ["A", "B", "C", "D", "E"], "Stock Name": list("abcde"), "Fair Price": ["1"] * 5,
+                       "Analysis Date": ["2026-11-05", "", "05/11/2026", "46000", "not a date"]})
+    fv, problems = lane2.load_fair_values(df)
+    d = dict(zip(fv["symbol"], fv["fv_date"]))
+    assert d["A.NS"] == pd.Timestamp("2026-11-05") and d["C.NS"] == pd.Timestamp("2026-11-05")
+    assert d["D.NS"] == pd.Timestamp("1899-12-30") + pd.Timedelta(days=46000)            # Excel serial number
+    assert pd.isna(d["B.NS"]) and pd.isna(d["E.NS"])
+    assert any("could not be read" in p for p in problems) and any("blank analysis date" in p for p in problems)
+    _, problems = lane2.load_fair_values(df.drop(columns=["Analysis Date"]))
+    assert any("no Analysis Date column" in p for p in problems)
+
+
+def test_summary_counts_for_data_quality():
+    fv, prices = build_universe(30)
+    fv.loc[:4, "fv_date"] = pd.NaT
+    prices["S000.NS"] = make_prices(100, end="2026-12-08")                      # one session behind the others
+    _, s = lane2.run_lane2(fv, prices, now=NOW)
+    assert s["fv_no_date"] == 5 and s["price_behind_latest"] >= 1 and s["fv_check"] >= 0
+
+
+def test_date_header_with_format_hint_and_two_digit_year():
+    df = pd.DataFrame({"Stock Symbol": ["DHANUKA"], "Stock Name": ["x"], "Fair Price": ["1,225"], "Analysis Date (mm-dd-yyyy)": ["11/12/26"]})
+    fv, problems = lane2.load_fair_values(df)
+    assert not problems and fv.loc[0, "fv_date"] == pd.Timestamp("2026-11-12")           # header says month first
+    df = df.rename(columns={"Analysis Date (mm-dd-yyyy)": "Analysis Date"})
+    fv, _ = lane2.load_fair_values(df)
+    assert fv.loc[0, "fv_date"] == pd.Timestamp("2026-12-11")                            # no hint: day first
+
+
+def test_structure_stops_rank_before_atr_stops():
+    rows = [dict(group=4, stop_type="ATR", rr2=5.8, discount_pct=10), dict(group=4, stop_type="Structure", rr2=2.4, discount_pct=5),
+            dict(group=4, stop_type="Structure", rr2=3.1, discount_pct=5)]
+    rows.sort(key=lane2._sort_key)
+    assert [(r["stop_type"], r["rr2"]) for r in rows] == [("Structure", 3.1), ("Structure", 2.4), ("ATR", 5.8)]

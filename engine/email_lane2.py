@@ -32,6 +32,7 @@ FLAG_HELP = {
     "TARGET_ABOVE_FV": "a target is above your fair price", "OVERBOUGHT": "RSI 70 or more", "EXTENDED": "far above SMA50",
     "OBV_NOT_CONFIRMING": "OBV below its level 20 sessions ago", "RESULTS_SOON": "results due within 7 days",
     "ILLIQUID": "average traded value under Rs 25 lakh a day",
+    "FV_CHECK": "price is 3x or more above, or a third or less of, your fair price: typo, split or stale value?",
 }
 TH = "text-align:left;padding:5px 7px;border-bottom:2px solid #d0d5dd;font-size:11.5px;color:#475467;white-space:nowrap"
 TD = "padding:5px 7px;border-bottom:1px solid #eef0f3;font-size:12.5px;vertical-align:top"
@@ -41,8 +42,18 @@ def _num(v, d=1):
     return "-" if v is None or (isinstance(v, float) and np.isnan(v)) or v == "" else f"{float(v):,.{d}f}"
 
 
+def _clean(v):
+    """'' for blank / NaN (a CSV read back from disk has NaN where a cell was empty), else the value."""
+    return "" if v is None or (isinstance(v, float) and np.isnan(v)) else v
+
+
 def _esc(v):
-    return html.escape("" if v is None or (isinstance(v, float) and np.isnan(v)) else str(v))
+    return html.escape(str(_clean(v)))
+
+
+def _int(v):
+    v = _clean(v)
+    return "" if v == "" else str(int(float(v)))
 
 
 def _fund(r):
@@ -54,7 +65,7 @@ def _fund(r):
 
 
 def _flags(r):
-    fl = [f for f in str(r.get("flags") or "").split(",") if f]
+    fl = [f for f in str(_clean(r.get("flags"))).split(",") if f]
     return " ".join(f"<span title='{html.escape(FLAG_HELP.get(f, ''))}' style='background:#f2f4f7;color:#475467;border-radius:4px;padding:1px 5px;font-size:10.5px;white-space:nowrap'>{f}</span>" for f in fl)
 
 
@@ -84,7 +95,7 @@ def _targets(r):
 
 def _wait(r):
     if r["group"] == 3:
-        txt = r.get("missing_turn") or r.get("reason") or ""
+        txt = _clean(r.get("missing_turn")) or _clean(r.get("reason")) or ""
         return f"<span style='font-size:11.5px'>{_esc(txt)}</span>"
     return ""
 
@@ -99,7 +110,7 @@ def _table(df, g):
     head = "".join(f"<th style='{TH}'>{c}</th>" for c in cols)
     body = []
     for _, r in df.iterrows():
-        cells = [_esc(r["rank"]), _stock(r), _price_fv(r), _fund(r), _esc(r["momentum"]), _esc(r["state"])]
+        cells = [_int(r["rank"]), _stock(r), _price_fv(r), _fund(r), _esc(r["momentum"]), _esc(r["state"])]
         if g in (1, 2, 4):
             cells += [_plan(r), _targets(r), _num(r["rr2"])]
         elif g == 3:
@@ -124,6 +135,12 @@ def build_html(out, summary):
     na = summary.get("not_analysed") or {}
     if na:
         warns.append("Not analysed: " + "; ".join(f"{v} x {_esc(k)}" for k, v in na.items()))
+    if summary.get("fv_no_date"):
+        warns.append(f"{summary['fv_no_date']} fair prices have no readable analysis date, so their age is unknown (STALE_FV cannot fire).")
+    if summary.get("fv_check"):
+        warns.append(f"{summary['fv_check']} stocks are flagged FV_CHECK: the fair price is far from the market price. Check for a typo, a split or an old value.")
+    if summary.get("price_behind_latest"):
+        warns.append(f"{summary['price_behind_latest']} stocks are priced as of an earlier session than {_esc(summary.get('asof'))} (no newer bar from Yahoo).")
     if summary.get("stale_fair_values"):
         warns.append(f"{summary['stale_fair_values']} fair prices are older than 180 days (flagged STALE_FV).")
     st = summary.get("stop_types") or {}

@@ -10,6 +10,8 @@ class Config:
     over_ratio: float = 1.15           # above this: Over-valued
     fv_stale_days: int = 180           # fair value older than this is flagged STALE_FV
     value_trap_ratio: float = 0.70     # price at or below this share of fair value, in a downtrend: VALUE_TRAP_CHECK
+    fv_far_high: float = 3.0           # price / fair value at or above this, or at or below fv_far_low: FV_CHECK (typo, split or stale value?)
+    fv_far_low: float = 0.33
     fv_cap_pct: Optional[float] = None  # None = targets are NOT capped by fair value; e.g. 100 caps targets at fair value
 
     # reward to risk

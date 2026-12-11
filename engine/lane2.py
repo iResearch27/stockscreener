@@ -41,6 +41,19 @@ OUT_COLS = [
 # ============================================================
 # Inputs
 # ============================================================
+def parse_date(x, dayfirst=True):
+    """Day-first dates, ISO dates, month-first as a fallback, and Excel serial numbers. NaT when blank or unreadable."""
+    s = str(x).strip()
+    if not s or s.lower() in ("nan", "nat", "none"):
+        return pd.NaT
+    if s.isdigit() and 30000 < int(s) < 80000:                       # Excel serial date
+        return pd.Timestamp("1899-12-30") + pd.Timedelta(days=int(s))
+    if len(s) >= 8 and s[:4].isdigit() and s[4] in "-/.":              # 2026-11-05: year first, so never read day-first
+        return pd.to_datetime(s[:10].replace("/", "-").replace(".", "-"), format="%Y-%m-%d", errors="coerce")
+    d = pd.to_datetime(s, errors="coerce", dayfirst=dayfirst)           # two-digit years (11/12/26) are read as 20xx
+    return d if pd.notna(d) else pd.to_datetime(s, errors="coerce", dayfirst=not dayfirst)
+
+
 def load_fair_values(src):
     """Fair-value list -> DataFrame[symbol (Yahoo style), name, fair_price, fv_date] plus a list of problems.
     Accepts a path or a DataFrame. Column names are matched loosely (Stock Symbol / symbol / ticker, Fair Price / fair_price, ...).
@@ -58,10 +71,17 @@ def load_fair_values(src):
     c_name = pick("stockname", "name", "company")
     c_fp = pick("fairprice", "fairvalue", "fv", "fair")
     c_dt = pick("analysisdate", "date", "fvdate", "asof")
+    if not c_dt:                                              # headers such as "Analysis Date (mm-dd-yyyy)"
+        c_dt = next((c for c, n in norm.items() if n.startswith("analysisdate") or n.endswith("date")), None)
+    day_first = True                                          # a header hint such as (mm-dd-yyyy) decides the order
+    if c_dt and "mmdd" in norm[c_dt]:
+        day_first = False
     if not c_sym or not c_fp:
         raise ValueError("Fair-value list needs a symbol column and a fair-price column "
                          f"(found: {list(df.columns)}). Expected: Stock Symbol, Stock Name, Fair Price, Analysis Date.")
-    out, problems = [], []
+    out, problems, bad_dates = [], [], []
+    if not c_dt:
+        problems.append("no Analysis Date column found: stale fair values cannot be flagged")
     for i, r in df.iterrows():
         sym = to_yahoo(r[c_sym])
         if not sym:
@@ -72,11 +92,19 @@ def load_fair_values(src):
             fp = float(raw)
         except ValueError:
             fp = np.nan
-        dt = pd.to_datetime(r[c_dt], errors="coerce", dayfirst=True) if c_dt else pd.NaT
+        raw_dt = r[c_dt] if c_dt else ""
+        dt = parse_date(raw_dt, day_first)
+        if pd.isna(dt) and str(raw_dt).strip():
+            bad_dates.append(str(raw_dt).strip())
         out.append(dict(symbol=sym, name=(r[c_name] if c_name else "") or "", fair_price=fp, fv_date=dt))
     res = pd.DataFrame(out, columns=["symbol", "name", "fair_price", "fv_date"])
     if res.empty:
         return res, problems
+    if bad_dates:
+        problems.append(f"{len(bad_dates)} analysis dates could not be read, e.g. {sorted(set(bad_dates))[:3]}")
+    n_blank = int(res["fv_date"].isna().sum()) - len(bad_dates)
+    if c_dt and n_blank > 0:
+        problems.append(f"{n_blank} rows have a blank analysis date: STALE_FV cannot be flagged for them")
     dup = res["symbol"].duplicated(keep=False)
     if dup.any():
         problems.append("duplicate symbols (latest analysis date kept): " + ", ".join(sorted(set(display(s) for s in res.loc[dup, "symbol"]))))
@@ -389,6 +417,8 @@ def compute_flags(a, e, plan, fv, ratio, fv_age, next_results, asof, cfg=CFG):
         f.append("STALE_FV")
     if ratio <= cfg.value_trap_ratio and a["px"] < a["sma200"] and not a["sma50_up"]:
         f.append("VALUE_TRAP_CHECK")
+    if ratio >= cfg.fv_far_high or ratio <= cfg.fv_far_low:
+        f.append("FV_CHECK")
     if plan:
         if plan["stop_type"] == "ATR":
             f.append("ATR_STOP")
@@ -473,16 +503,17 @@ def analyse_stock(sym, name, fv, fv_date, df, cfg=CFG, now=None, fundamentals=No
 def _sort_key(r):
     g = r.get("group")
     if g is None or (isinstance(g, float) and np.isnan(g)):
-        return (9, 0, 0, 0)
+        return (9, 0, 0, 0, 0)
     stale = 1 if r.get("_stale") else 0
     disc = r.get("discount_pct", 0) or 0
     rr2 = r.get("rr2")
     rr2 = -1e9 if rr2 is None or (isinstance(rr2, float) and np.isnan(rr2)) else rr2
     if g in (1, 2, 4):
-        return (g, stale, -rr2, -disc)
+        atr_stop = 1 if r.get("stop_type") == "ATR" else 0     # chart-based stops first: an ATR stop's tight distance inflates its R:R
+        return (g, stale, atr_stop, -rr2, -disc)
     if g == 3:
-        return (g, stale, r.get("_nmiss", 0), -disc)
-    return (g, stale, disc, 0)            # group 5: largest premium (most negative discount) first
+        return (g, stale, 0, r.get("_nmiss", 0), -disc)
+    return (g, stale, 0, disc, 0)            # group 5: largest premium (most negative discount) first
 
 
 def run_lane2(fv, prices, cfg=CFG, fundamentals=None, delivery=None, results=None, nifty=None, now=None, run_date=None):
@@ -525,6 +556,9 @@ def run_lane2(fv, prices, cfg=CFG, fundamentals=None, delivery=None, results=Non
         group={int(k): int(v) for k, v in out["group"].value_counts().items()},
         not_analysed=out.loc[out["status"] != "Analysed", "reason"].value_counts().to_dict(),
         stale_fair_values=int(an["flags"].str.contains("STALE_FV").sum()) if len(an) else 0,
+        fv_no_date=int(fv["fv_date"].isna().sum()),
+        fv_check=int(an["flags"].str.contains("FV_CHECK").sum()) if len(an) else 0,
+        price_behind_latest=int((an["asof"] < an["asof"].max()).sum()) if len(an) else 0,
         stop_types=an["stop_type"].replace("", np.nan).dropna().value_counts().to_dict(),
         config={k: v for k, v in cfg.__dict__.items()},
     )

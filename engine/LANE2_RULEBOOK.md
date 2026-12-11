@@ -222,6 +222,7 @@ The Setup Tracker stays as it is. The engine reuses its logic in a separate fold
 5. A stale fair value (over 180 days) still qualifies but ranks lower and is flagged.
 6. `VALUE_TRAP_CHECK` applies at price 70% of fair value or lower, in a downtrend.
 7. Stop cap is 7.5%, with an ATR fallback of 1.5 ATR. Tested first in validation.
+8. Ranking in Groups 1, 2 and 4: fresh fair values first, then chart-based (Structure) stops before ATR stops, then higher reward-to-risk, then bigger discount. An ATR stop is tight, so its reward-to-risk looks better than it is.
 
 ## 11. Known limits
 

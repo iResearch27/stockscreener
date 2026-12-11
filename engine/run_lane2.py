@@ -25,6 +25,8 @@ MIN_COVERAGE = 0.85
 
 
 def load_fundamentals(res_dir):
+    """Quality, earnings and valuation for each stock, from the Combined Shortlist files. Two layouts are understood: the raw
+    results/shortlist.csv (ticker, grade, score, earn, tag, premium) and the emailed CSV (Ticker, Quality grade, Earnings result, ...)."""
     frames = []
     for f in ("shortlist.csv", "universe_shortlist.csv"):
         p = os.path.join(res_dir, f)
@@ -33,13 +35,24 @@ def load_fundamentals(res_dir):
     if not frames:
         return None
     d = pd.concat(frames, ignore_index=True)
-    ren = {"Ticker": "symbol", "Quality grade": "quality_grade", "Quality score": "quality_score", "Earnings result": "earnings",
-           "Valuation tag": "valuation_tag", "Premium vs peers": "premium_vs_peers"}
-    d = d.rename(columns=ren)
+    ren = {"ticker": "symbol", "Ticker": "symbol", "grade": "quality_grade", "Quality grade": "quality_grade", "score": "quality_score",
+           "Quality score": "quality_score", "earn": "earnings", "Earnings result": "earnings", "tag": "valuation_tag",
+           "Valuation tag": "valuation_tag", "premium": "premium_vs_peers", "Premium vs peers": "premium_vs_peers"}
+    d = d.rename(columns={k: v for k, v in ren.items() if k in d.columns})
+    d = d.loc[:, ~d.columns.duplicated()]
     if "symbol" not in d.columns:
         return None
     d["symbol"] = d["symbol"].map(display)
-    keep = [c for c in ren.values() if c in d.columns and c != "symbol"]
+    if "premium_vs_peers" in d.columns:                  # raw file holds a number (percent); the emailed one already has a % sign
+        def pct(x):
+            try:
+                return f"{float(x):+.0f}%"
+            except (TypeError, ValueError):
+                return x
+        d["premium_vs_peers"] = d["premium_vs_peers"].map(pct)
+    keep = ["quality_grade", "quality_score", "earnings", "valuation_tag", "premium_vs_peers"]
+    keep = [c for c in keep if c in d.columns]
+    d[keep] = d[keep].replace("", "n/a")
     return d.drop_duplicates("symbol", keep="last").set_index("symbol")[keep]
 
 
