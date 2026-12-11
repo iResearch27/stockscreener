@@ -1,0 +1,91 @@
+name: Lane 2 Opportunities
+
+on:
+  schedule:
+    # About 5:50 PM IST (12:20 UTC), after the NSE close. Off the hour because GitHub delays runs at :00.
+    # Three schedules a few hours apart: GitHub runs scheduled workflows late or drops them. The gate step lets only the first one that fires do the work.
+    - cron: "20 12 * * 1-5"
+    - cron: "20 15 * * 1-5"
+    - cron: "20 18 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      fv_file:
+        description: "Fair-value CSV in the repo"
+        default: "fair_values.csv"
+      run_tests:
+        description: "Run the engine tests first (they do not stop the run)"
+        type: boolean
+        default: true
+      commit_results:
+        description: "Save results/ to the repo (public repo: includes your fair prices)"
+        type: boolean
+        default: true
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FV_FILE: ${{ inputs.fv_file || 'fair_values.csv' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Skip if this trading day has already run
+        id: gate
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/session_gate.sh
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        if: steps.gate.outputs.skip != 'true'
+        run: pip install -r requirements.txt pytest
+
+      - name: Check the fair-value file exists
+        if: steps.gate.outputs.skip != 'true'
+        run: |
+          if [ ! -f "$FV_FILE" ]; then
+            echo "::error::$FV_FILE not found in the repo root. Add it (columns: Stock Symbol, Stock Name, Fair Price, Analysis Date)."
+            exit 1
+          fi
+          echo "$(($(wc -l < "$FV_FILE") - 1)) rows in $FV_FILE"
+
+      - name: Run engine tests
+        if: steps.gate.outputs.skip != 'true' && github.event_name == 'workflow_dispatch' && inputs.run_tests
+        continue-on-error: true
+        run: python -m pytest engine/tests -q -p no:cacheprovider
+
+      - name: Run Lane 2
+        if: steps.gate.outputs.skip != 'true'
+        run: python -m engine.run_lane2 --fv "$FV_FILE" --out results
+
+      - name: Email the results
+        if: success() && steps.gate.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_RECIPIENT: ${{ secrets.ALERT_RECIPIENT }}
+        run: python -m engine.email_lane2 --results results
+
+      - name: Save results to the repo
+        if: success() && steps.gate.outputs.skip != 'true' && (github.event_name != 'workflow_dispatch' || inputs.commit_results)
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add results/ || true
+          git diff --cached --quiet || git commit -m "Update Lane 2 [skip ci]"
+          for i in 1 2 3 4; do
+            git pull --rebase origin ${{ github.ref_name }} && git push && break
+            sleep $((i * 5))
+          done
