@@ -60,7 +60,11 @@ def _fund(r):
     g = r.get("quality_grade", "n/a")
     if g in ("n/a", "", None):
         return "<span style='color:#98a2b3'>n/a</span>"
-    bits = [f"{_esc(g)} ({_esc(r.get('quality_score'))})", f"earnings: {_esc(r.get('earnings'))}", _esc(r.get("valuation_tag"))]
+    try:
+        sc = f" ({float(r.get('quality_score')):.0f})"
+    except (TypeError, ValueError):
+        sc = ""
+    bits = [f"{_esc(g)}{sc}", f"earnings: {_esc(r.get('earnings'))}", _esc(r.get("valuation_tag"))]
     return "<br>".join(f"<span style='font-size:11.5px'>{b}</span>" for b in bits if b and "n/a" not in b)
 
 
@@ -110,7 +114,7 @@ def _table(df, g):
     head = "".join(f"<th style='{TH}'>{c}</th>" for c in cols)
     body = []
     for _, r in df.iterrows():
-        cells = [_int(r["rank"]), _stock(r), _price_fv(r), _fund(r), _esc(r["momentum"]), _esc(r["state"])]
+        cells = [_int(r["rank"]), _stock(r), _price_fv(r), _fund(r), _esc(r["momentum"]), _esc(r["state"]) + ("<br><span style='font-size:10.5px;color:#98a2b3'>chart only, not a buy</span>" if g == 5 and r["state"] != "No setup" else "")]
         if g in (1, 2, 4):
             cells += [_plan(r), _targets(r), _num(r["rr2"])]
         elif g == 3:
