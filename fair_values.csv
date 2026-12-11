@@ -1,4 +1,4 @@
-﻿Stock Symbol,Stock Name,Fair Price,Analysis Date (mm-dd-yyyy)
+﻿Stock Symbol,Stock Name,Fair Price,Analysis Date
 DHANUKA,Dhanuka Agritech Limited,"1,225",11/12/26
 PIIND,Pi Industries Limited,"3,599",11/12/26
 SUMICHEM,Sumitomo Chemical India Limited,448,11/12/26
@@ -15,7 +15,7 @@ SJS,S.J.S. Enterprises Limited,"1,202",11/12/26
 SUPRAJIT,Suprajit Engineering Limited,300,11/12/26
 TIINDIA,Tube Investments of India Limited,"1,869",11/12/26
 ZFCVINDIA,ZF Commercial Vehicle Control Systems India Limited,"2,369",11/12/26
-ARE_M,Amara Raja Energy & Mobility Limited,849,11/12/26
+ARE&M,Amara Raja Energy & Mobility Limited,849,11/12/26
 EXIDEIND,Exide Industries Limited,224,11/12/26
 CASTROLIND,Castrol India Limited,149,11/12/26
 GULFOILLUB,Gulf Oil Lubricants India Limited,"1,213",11/12/26
@@ -46,7 +46,7 @@ JKIL,J. Kumar Infraprojects Limited,915,11/12/26
 KNRCON,KNR Constructions Limited,351,11/12/26
 NCC,NCC Limited,142,11/12/26
 PNCINFRA,PNC Infratech Limited,367,11/12/26
-TBD,Nirlon,459,11/12/26
+NIRLON,Nirlon,459,11/12/26
 POWERMECH,Power Mech Projects Limited,"3,156",11/12/26
 TECHNOE,Techno Electric & Engineering Company Limited,"1,022",11/12/26
 TRANSRAILL,Transrail Lighting Limited,769,11/12/26
@@ -55,7 +55,6 @@ SANGHVIMOV,Sanghvi Movers Limited,369,11/12/26
 BDL,Bharat Dynamics Limited,342,11/12/26
 BEL,Bharat Electronics Limited,218,11/12/26
 DATAPATTNS,Data Patterns (India) Limited,"1,443",11/12/26
-DRONACHRYA,Droneacharya Aerial Innovations Limited,40,11/12/26
 HAL,Hindustan Aeronautics Limited,"3,383",11/12/26
 RELIANCE,Reliance Industries Limited,"1,300",11/12/26
 AIAENG,AIA Engineering Limited,"3,215",11/12/26
@@ -115,7 +114,7 @@ ELGIEQUIP,Elgi Equipments Limited,231,11/12/26
 APARINDS,Apar Industries Limited,"6,559",11/12/26
 SIEMENS,Siemens Limited,"3,104",11/12/26
 TEXRAIL,Texmaco Rail & Engineering Limited,137,11/12/26
-NALCO,National Aluminum Company Limited,121,11/12/26
+NATIONALUM,National Aluminum Company Limited,121,11/12/26
 CARBORUNIV,Carborundum Universal Limited,979,11/12/26
 HEG,HEG Limited,45,11/12/26
 ATGL,Adani Total Gas Limited,129,11/12/26
