@@ -1,0 +1,15 @@
+symbol,price,fair_price,discount_pct,valuation,momentum,state,group,group_label,entry_text,stop,stop_pct,stop_type,t1,t2,t2_vs_fv_pct,rr1,rr2,reason,missing_turn,flags,rank
+S115,600.4,800.53,25.0,Under-valued,Confirmed,Buy zone,1,"Buy zone, under-valued",Buy now at 600.4,584.41,2.66,Structure,622.67,640.2,-20.0,1.39,2.49,,,OBV_NOT_CONFIRMING,1
+S091,440.55,587.39,25.0,Under-valued,Confirmed,Buy zone,1,"Buy zone, under-valued",Buy now at 440.5,425.25,3.47,Structure,468.36,480.07,-18.3,1.82,2.58,,,STALE_FV,2
+S096,399.59,665.98,40.0,Under-valued,Early turn,Near setup,2,"Watch, under-valued","Near setup, not a signal yet: Buy now at 399.6",387.44,3.04,Structure,415.14,452.66,-32.0,1.28,4.37,,,,3
+S024,764.31,1273.86,40.0,Under-valued,Confirmed,Breakout watch,2,"Watch, under-valued",Buy on close above 773.9 (+1.3%),756.08,2.6,Structure,811.98,847.7,-33.5,1.77,3.54,,,NO_RESISTANCE,4
+S114,827.01,1378.35,40.0,Under-valued,Confirmed,Breakout watch,2,"Watch, under-valued",Buy on close above 832.0 (+0.6%),813.48,2.52,Structure,871.48,908.48,-34.1,1.76,3.52,,,NO_RESISTANCE,5
+S055,266.74,355.66,25.0,Under-valued,Confirmed,No setup,3,"Under-valued, no setup yet",,,,,,,,,,breakout: ratio to T1 0.78 (min 1.0),,,27
+S109,724.36,965.81,25.0,Under-valued,Early turn,No setup,3,"Under-valued, no setup yet",,,,,,,,,,momentum not confirmed (MACD below signal or RSI 88 outside 45-70),,"OVERBOUGHT,EXTENDED",28
+S062,643.17,803.97,20.0,Under-valued,None,No setup,3,"Under-valued, no setup yet",,,,,,,,,,momentum not confirmed (MACD below signal or RSI 63 outside 45-70),MACD above signal,,29
+S015,494.28,549.2,10.0,Fairly valued,None,Breakout watch,4,Fair value with momentum,Buy on close above 497.9 (+0.7%),488.23,2.23,Structure,510.88,565.35,2.9,1.03,5.91,,,TARGET_ABOVE_FV,61
+S081,1127.03,1252.26,10.0,Fairly valued,None,Pullback watch,4,Fair value with momentum,"Buy on dip to 1,055.8 (-6.3%)",1016.49,3.72,ATR,1187.95,1240.31,-1.0,3.37,4.7,,,"ATR_STOP,NO_RESISTANCE",62
+S064,993.99,993.99,0.0,Fairly valued,None,Pullback watch,4,Fair value with momentum,Buy on dip to 939.3 (-5.5%),913.73,2.72,ATR,1020.87,1054.92,6.1,3.19,4.53,,,"ATR_STOP,NO_RESISTANCE,TARGET_ABOVE_FV",63
+S005,542.15,417.04,-30.0,Over-valued,None,No setup,5,Over-valued: not a buy,,,,,,,,,,below SMA200 by 11.9% (more than 5%),,OBV_NOT_CONFIRMING,80
+S011,1035.33,796.4,-30.0,Over-valued,Early turn,Pullback watch,5,Over-valued: not a buy,Buy on dip to 998.6 (-3.6%),960.23,3.84,Structure,1050.93,1090.43,36.9,1.37,2.4,,,"NO_RESISTANCE,TARGET_ABOVE_FV,OVERBOUGHT",81
+S017,618.62,475.87,-30.0,Over-valued,None,No setup,5,Over-valued: not a buy,,,,,,,,,,below SMA50 by 1.6%,,OBV_NOT_CONFIRMING,82
