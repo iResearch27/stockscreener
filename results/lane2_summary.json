@@ -1,0 +1,67 @@
+{
+  "run_date": "2026-12-11",
+  "asof": "2026-12-10",
+  "n_fair_value": 167,
+  "n_analysed": 162,
+  "valuation": {
+    "Under-valued": 65,
+    "Over-valued": 55,
+    "Fairly valued": 42
+  },
+  "state": {
+    "No setup": 95,
+    "Pullback watch": 30,
+    "Breakout watch": 23,
+    "Near setup": 8,
+    "Buy zone": 6
+  },
+  "group": {
+    "5": 55,
+    "3": 48,
+    "2": 17,
+    "4": 16
+  },
+  "not_analysed": {
+    "No price data": 5
+  },
+  "stale_fair_values": 0,
+  "stop_types": {
+    "Structure": 56,
+    "ATR": 11
+  },
+  "config": {
+    "under_ratio": 0.85,
+    "over_ratio": 1.15,
+    "fv_stale_days": 180,
+    "value_trap_ratio": 0.7,
+    "fv_cap_pct": null,
+    "min_rr": 2.0,
+    "min_rr1": 1.0,
+    "near_min_rr1": 0.9,
+    "max_stop_pct": 7.5,
+    "atr_fallback": true,
+    "atr_stop_mult": 1.5,
+    "min_stop_atr": 1.0,
+    "stop_atr_buffer": 0.5,
+    "pivot_k": 4,
+    "level_tol": 0.015,
+    "lookback_levels": 250,
+    "min_gap_atr": 0.75,
+    "pullback_max_below": 0.1,
+    "pullback_watch_max_above": 0.08,
+    "breakout_watch_max_below": 0.04,
+    "near200_pct": 0.05,
+    "rsi_min": 45.0,
+    "rsi_max": 70.0,
+    "extended_atr": 6.0,
+    "atr_fallback_t1": 2.0,
+    "atr_fallback_t2": 4.0,
+    "min_rows": 210,
+    "stale_price_sessions": 3,
+    "min_liquidity_lakh": 25.0,
+    "results_soon_days": 7,
+    "rs_window": 63,
+    "horizon": 63,
+    "log_cooldown_days": 15
+  }
+}
