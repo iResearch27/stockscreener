@@ -308,3 +308,26 @@ def test_near_setup_text_is_not_a_buy_signal():
     near = out[out["state"] == "Near setup"]
     assert len(near) > 0 and near["entry_text"].str.startswith("Near setup, not a signal yet: ").all()
     assert not out.loc[out["state"] != "Near setup", "entry_text"].str.startswith("Near setup").any()
+
+
+# ---------- email ----------
+def test_email_page_and_cli(tmp_path, monkeypatch):
+    from engine import email_lane2
+    fv, prices = build_universe(150)
+    out, summary = lane2.run_lane2(fv, prices, now=NOW)
+    out.loc[out.index[out["group"] == 1][0], "name"] = "M&M <Ltd>"          # a listed stock with characters that need escaping
+    out.to_csv(tmp_path / "lane2.csv", index=False)
+    (tmp_path / "lane2_summary.json").write_text(json.dumps(summary, default=str))
+    page = email_lane2.build_html(out, summary)
+    for g, label in lane2.GROUP_LABELS.items():
+        assert f"{g}. {label} (" in page
+    n1 = int((out["group"] == 1).sum())
+    assert f"1. Buy zone, under-valued ({n1})" in page
+    assert "M&amp;M &lt;Ltd&gt;" in page and "M&M <Ltd>" not in page
+    assert page.count("<tr>") >= int((out["rank"].notna()).sum()) // 2        # caps limit the long groups
+    monkeypatch.setenv("SKIP_EMAIL", "1")
+    import sys, types
+    if "momentum_tracker" not in sys.modules:
+        sys.modules["yfinance"] = sys.modules.get("yfinance") or types.ModuleType("yfinance")
+    assert email_lane2.main(["--results", str(tmp_path)]) == 0
+    assert (tmp_path / "lane2_email.html").read_text(encoding="utf-8").startswith("<html>")

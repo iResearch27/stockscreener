@@ -14,8 +14,9 @@ setup state, entry / stop / two targets, flags, an action group (1 to 5) and a r
 | `lane2.py` | The logic. `load_fair_values()`, `run_lane2()`, and the pure functions behind them |
 | `signal_log.py` | Forward-test log: every new Group 1 signal, followed until stop, target 2 or 63 sessions |
 | `run_lane2.py` | Command-line runner (files in, files out) |
+| `email_lane2.py` | Temporary email of the results (`python -m engine.email_lane2`), used until the Dashboard exists |
 | `indicators.py`, `levels.py`, `symbols.py` | RSI / ATR / OBV / MACD (same formulas as `momentum_tracker.py`), swing levels, symbol handling |
-| `tests/` | 33 tests. `test_parity.py` proves the engine reproduces `setup_tracker.py` when its two deliberate changes are switched off |
+| `tests/` | 34 tests. `test_parity.py` proves the engine reproduces `setup_tracker.py` when its two deliberate changes are switched off |
 | `samples/` | `fair_values_EXAMPLE_format_only.csv` (input format; the values are made up) and `lane2_sample_output_SYNTHETIC.csv` (output on made-up prices) |
 
 ## Run
