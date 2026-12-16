@@ -25,7 +25,7 @@ date,ticker,tier,entry,stop,t1,t2,rr2,status,result,days,max_gain_pct,max_dd_pct
 2026-12-02,MANKIND.NS,,2723.1,2604.91,2845.45,2967.81,2.07,open,,9,4.3,-1.0,,Neutral
 2026-12-02,MARUTI.NS,,13640.0,13015.91,14284.45,15072.62,2.3,open,,9,1.5,-2.3,,Neutral
 2026-12-02,PIDILITIND.NS,3 Good but expensive,1591.5,1508.8,1700.9,1776.23,2.23,open,,9,3.9,-3.7,,Distribution
-2026-12-02,RPEL.NS,4 Valuation n/a,2017.7,1857.06,2182.82,2347.94,2.06,open,,2,2.8,-2.8,,Neutral
+2026-12-02,RPEL.NS,4 Valuation n/a,2017.7,1857.06,2182.82,2347.94,2.06,open,,9,7.9,-2.8,,Neutral
 2026-12-02,SONACOMS.NS,4 Valuation n/a,939.15,892.48,992.31,1045.46,2.28,open,t1_hit,9,7.9,-0.1,,Neutral
 2026-12-02,SRF.NS,,2612.0,2518.72,2774.93,2840.4,2.45,open,t1_hit,9,6.4,-1.6,,Neutral
 2026-12-03,BERGEPAINT.NS,3 Good but expensive,481.0,462.16,509.75,526.03,2.39,closed,stop,3,0.6,-5.6,-3.9,Neutral
@@ -33,7 +33,7 @@ date,ticker,tier,entry,stop,t1,t2,rr2,status,result,days,max_gain_pct,max_dd_pct
 2026-12-03,EICHERMOT.NS,3 Good but expensive,8172.0,7846.99,8574.04,8976.08,2.47,open,,8,4.3,-1.6,,Neutral
 2026-12-03,HDFCBANK.NS,,862.0,813.3,983.66,1000.94,2.85,open,,8,2.8,-1.9,,Accumulation
 2026-12-03,KAJARIACER.NS,,1249.1,1185.12,1313.85,1378.6,2.02,closed,stop,3,0.1,-5.4,-5.1,Neutral
-2026-12-04,ONWARDTEC.NS,1 Core,368.3,339.28,402.35,495.65,4.39,open,,1,1.2,-3.3,,
+2026-12-04,ONWARDTEC.NS,1 Core,368.3,339.28,402.35,495.65,4.39,open,,7,5.3,-4.7,,
 2026-12-04,PGIL.NS,3 Good but expensive,1509.4,1390.52,1638.67,1767.94,2.17,open,t1_hit,7,9.5,-0.4,,Accumulation
 2026-12-04,TATACHEM.NS,,709.1,665.31,761.7,806.6,2.23,closed,stop,7,2.8,-7.0,-6.2,Accumulation
 2026-12-04,INFY.NS,,1221.9,1144.82,1317.55,1573.43,4.56,open,,7,3.2,-4.7,,Accumulation

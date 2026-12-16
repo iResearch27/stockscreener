@@ -7,7 +7,6 @@ ACE.NS,Breakout watch
 ADANIPORTS.NS,No setup
 ADVAIT.NS,No setup
 AEROFLEX.NS,No setup
-AFFLE.NS,No setup
 AGI.NS,No setup
 AIAENG.NS,No setup
 AJANTPHARM.NS,No setup
@@ -17,7 +16,6 @@ ALLCARGO.NS,No setup
 AMBUJACEM.NS,No setup
 ANANTRAJ.NS,No setup
 ANGELONE.NS,Breakout watch
-ANTELOPUS.NS,No setup
 ANTHEM.NS,Breakout watch
 APARINDS.NS,No setup
 APLAPOLLO.NS,No setup
@@ -26,7 +24,6 @@ APOLLOHOSP.NS,Breakout watch
 APOLLOTYRE.NS,Buy zone
 APTUS.NS,No setup
 ARE&M.NS,No setup
-ARROWGREEN.NS,No setup
 ARSSBL.NS,No setup
 ASAHIINDIA.NS,Pullback watch
 ASHOKA.NS,No setup
@@ -57,7 +54,6 @@ BHARTIARTL.NS,No setup
 BIKAJI.NS,No setup
 BIOCON.NS,Breakout watch
 BIRLACORPN.NS,No setup
-BLS.NS,Pullback watch
 BLUEDART.NS,No setup
 BLUEJET.NS,No setup
 BLUESTARCO.NS,Pullback watch
@@ -73,6 +69,7 @@ CARERATING.NS,No setup
 CASTROLIND.NS,No setup
 CCL.NS,No setup
 CEATLTD.NS,Breakout watch
+CEMPRO.NS,No setup
 CERA.NS,No setup
 CGCL.NS,No setup
 CGPOWER.NS,No setup
@@ -97,14 +94,12 @@ CYIENT.NS,No setup
 DABUR.NS,Pullback watch
 DALBHARAT.NS,No setup
 DATAPATTNS.NS,Breakout watch
-DCI.NS,Near setup
 DHANUKA.NS,No setup
 DLF.NS,Breakout watch
 DLINKINDIA.NS,No setup
 DMART.NS,No setup
 DYCL.NS,No setup
 EASEMYTRIP.NS,No setup
-EBGNG.NS,No setup
 EICHERMOT.NS,Pullback watch
 EIHAHOTELS.NS,Pullback watch
 EIHOTEL.NS,No setup
@@ -221,6 +216,7 @@ MAHABANK.NS,Breakout watch
 MANBA.NS,No setup
 MANKIND.NS,Breakout watch
 MANORAMA.NS,No setup
+MAPMYINDIA.NS,No setup
 MARICO.NS,Breakout watch
 MARUTI.NS,Pullback watch
 MASFIN.NS,No setup
@@ -250,6 +246,7 @@ OBEROIRLTY.NS,No setup
 OFSS.NS,No setup
 OIL.NS,No setup
 ONGC.NS,No setup
+ONWARDTEC.NS,Breakout watch
 PCBL.NS,No setup
 PFC.NS,No setup
 PFIZER.NS,No setup
@@ -275,6 +272,7 @@ RECLTD.NS,No setup
 RELAXO.NS,No setup
 RELIANCE.NS,No setup
 ROUTE.NS,No setup
+RPEL.NS,Breakout watch
 RVNL.NS,No setup
 SAIL.NS,No setup
 SAMHI.NS,Near setup
@@ -304,7 +302,6 @@ SOLARINDS.NS,Breakout watch
 SONACOMS.NS,Breakout watch
 SRF.NS,Pullback watch
 SRM.NS,No setup
-STYL.NS,No setup
 STYLAMIND.NS,Breakout watch
 SULA.NS,No setup
 SUMICHEM.NS,No setup
@@ -335,6 +332,7 @@ TIPSMUSIC.NS,Breakout watch
 TITAGARH.NS,No setup
 TITAN.NS,No setup
 TORNTPHARM.NS,Pullback watch
+TPLPLASTEH.NS,No setup
 TRANSRAILL.NS,No setup
 TRAVELFOOD.NS,No setup
 TRENT.NS,Breakout watch
@@ -356,6 +354,7 @@ WAAREEENER.NS,No setup
 WAAREERTL.NS,No setup
 WSTCSTPAPR.NS,No setup
 ZENSARTECH.NS,Breakout watch
+ZENTEC.NS,Pullback watch
 ZFCVINDIA.NS,No setup
 ZYDUSLIFE.NS,No setup
 ZYDUSWELL.NS,No setup
