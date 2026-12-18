@@ -1,6 +1,6 @@
 {
-  "run_date": "2026-12-17",
-  "asof": "2026-12-17",
+  "run_date": "2026-12-18",
+  "asof": "2026-12-18",
   "n_fair_value": 166,
   "n_analysed": 164,
   "valuation": {
@@ -9,11 +9,11 @@
     "Fairly valued": 37
   },
   "state": {
-    "No setup": 98,
-    "Breakout watch": 27,
-    "Pullback watch": 24,
-    "Near setup": 9,
-    "Buy zone": 6
+    "No setup": 101,
+    "Pullback watch": 31,
+    "Breakout watch": 21,
+    "Buy zone": 6,
+    "Near setup": 5
   },
   "group": {
     "5": 56,
@@ -30,8 +30,8 @@
   "fv_check": 7,
   "price_behind_latest": 1,
   "stop_types": {
-    "Structure": 56,
-    "ATR": 10
+    "Structure": 49,
+    "ATR": 14
   },
   "config": {
     "under_ratio": 0.85,
