@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-18",
+  "run_date": "2026-12-22",
   "asof": "2026-12-18",
   "n_fair_value": 166,
   "n_analysed": 164,
@@ -28,7 +28,7 @@
   "stale_fair_values": 0,
   "fv_no_date": 0,
   "fv_check": 7,
-  "price_behind_latest": 1,
+  "price_behind_latest": 0,
   "stop_types": {
     "Structure": 49,
     "ATR": 14
