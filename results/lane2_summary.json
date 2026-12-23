@@ -1,25 +1,25 @@
 {
-  "run_date": "2026-12-23",
-  "asof": "2026-12-21",
+  "run_date": "2026-12-24",
+  "asof": "2026-12-22",
   "n_fair_value": 166,
   "n_analysed": 164,
   "valuation": {
-    "Under-valued": 73,
-    "Over-valued": 55,
-    "Fairly valued": 36
+    "Under-valued": 75,
+    "Over-valued": 56,
+    "Fairly valued": 33
   },
   "state": {
-    "No setup": 105,
-    "Breakout watch": 26,
-    "Pullback watch": 24,
-    "Near setup": 7,
-    "Buy zone": 2
+    "No setup": 113,
+    "Pullback watch": 25,
+    "Breakout watch": 19,
+    "Near setup": 4,
+    "Buy zone": 3
   },
   "group": {
-    "3": 61,
-    "5": 55,
-    "4": 14,
-    "2": 11,
+    "3": 64,
+    "5": 56,
+    "2": 10,
+    "4": 10,
     "1": 1
   },
   "not_analysed": {
@@ -27,11 +27,11 @@
   },
   "stale_fair_values": 0,
   "fv_no_date": 0,
-  "fv_check": 8,
+  "fv_check": 9,
   "price_behind_latest": 0,
   "stop_types": {
-    "Structure": 53,
-    "ATR": 6
+    "Structure": 43,
+    "ATR": 8
   },
   "config": {
     "under_ratio": 0.85,
