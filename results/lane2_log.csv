@@ -1,5 +1,5 @@
 date,symbol,fair_price,fv_date,entry,stop,stop_type,t1,t2,rr2,momentum,flags,status,result,days,max_gain_pct,max_dd_pct,ret_horizon_pct
 2026-12-15,TCS,3341.0,2026-12-11,2614.5,2504.86,Structure,2743.0,3166.56,5.03,Confirmed,,closed,stop,2,0.3,-5.1,-4.2
-2026-12-15,MGL,1323.0,2026-12-11,1117.7,1073.45,Structure,1166.05,1213.34,2.16,Confirmed,OBV_NOT_CONFIRMING,open,,5,0.7,-1.6,
+2026-12-15,MGL,1323.0,2026-12-11,1117.7,1073.45,Structure,1166.05,1213.34,2.16,Confirmed,OBV_NOT_CONFIRMING,open,,6,0.7,-1.6,
 2026-12-15,GATEWAY,92.0,2026-12-11,55.93,53.09,Structure,58.8,61.91,2.1,Confirmed,,closed,stop,3,3.8,-5.2,-5.1
-2026-12-15,LICI,964.0,2026-12-11,416.25,404.35,Structure,429.72,440.37,2.03,Confirmed,,open,,5,0.2,-2.8,
+2026-12-15,LICI,964.0,2026-12-11,416.25,404.35,Structure,429.72,440.37,2.03,Confirmed,,closed,stop,6,0.2,-3.5,-2.9
