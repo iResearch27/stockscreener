@@ -12,7 +12,7 @@ date,ticker,tier,entry,stop,t1,t2,rr2,status,result,days,max_gain_pct,max_dd_pct
 2026-11-30,AUROPHARMA.NS,1 Core,1852.1,1772.34,1939.38,2026.67,2.19,open,t1_hit,18,6.8,-2.5,,Neutral
 2026-11-30,BEL.NS,2 Waiting for trend,419.55,408.18,431.86,443.2,2.08,closed,stop,6,2.2,-4.1,-2.7,Neutral
 2026-11-30,FLUOROCHEM.NS,,4921.7,4637.18,5255.29,5588.89,2.34,closed,t2,6,15.4,-3.1,13.6,Neutral
-2026-11-30,INDGN.NS,3 Good but expensive,668.35,630.52,707.25,746.15,2.06,open,t1_hit,16,8.4,-0.8,,Neutral
+2026-11-30,INDGN.NS,3 Good but expensive,668.35,630.52,707.25,746.15,2.06,open,t1_hit,18,8.7,-0.8,,Neutral
 2026-11-30,POONAWALLA.NS,,520.8,484.3,558.8,596.81,2.08,open,,18,5.4,-6.2,,Accumulation
 2026-11-30,TEXRAIL.NS,,126.22,118.73,135.4,141.39,2.02,closed,stop,4,1.6,-6.3,-5.9,Neutral
 2026-11-30,TRENT.NS,3 Good but expensive,3325.0,3145.58,4347.78,4507.9,6.59,closed,stop,11,4.2,-6.1,-5.4,Accumulation
@@ -52,7 +52,7 @@ date,ticker,tier,entry,stop,t1,t2,rr2,status,result,days,max_gain_pct,max_dd_pct
 2026-12-15,APOLLOTYRE.NS,,455.35,431.85,513.42,524.9,2.96,closed,stop,5,0.1,-6.3,-5.2,Neutral
 2026-12-15,AXISBANK.NS,1 Core,1462.3,1399.88,1528.26,1594.21,2.11,closed,stop,4,0.0,-4.9,-4.3,Neutral
 2026-12-15,BAJAJFINSV.NS,,1899.5,1832.94,1990.0,2048.68,2.24,closed,stop,4,0.0,-3.5,-3.5,Accumulation
-2026-12-15,INDGN.NS,3 Good but expensive,702.25,665.46,741.01,779.76,2.11,open,,5,3.2,-3.6,,Neutral
+2026-12-15,INDGN.NS,3 Good but expensive,702.25,665.46,741.01,779.76,2.11,open,,7,3.5,-3.6,,Neutral
 2026-12-15,LICI.NS,4 Valuation n/a,416.25,404.35,429.72,440.37,2.03,closed,stop,6,0.2,-3.5,-2.9,Neutral
 2026-12-15,MGL.NS,,1110.2,1073.65,1166.05,1213.34,2.82,open,,7,1.3,-0.9,,Neutral
 2026-12-16,FINEORG.NS,,6282.5,5903.93,6727.0,7152.56,2.3,closed,t2,6,17.8,-0.9,13.8,Accumulation
